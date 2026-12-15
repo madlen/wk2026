@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback zum Wahlkampf 2026 in Berlin-Mitte</title>
+  <link rel="icon" href="assets/sonnenblume-gelb.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Zugangscode-Gate (gilt für die gesamte Seite inkl. Bewertung) -->
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <img src="assets/sonnenblume-gelb.svg" alt="Sonnenblume" class="gate-flower">
+      <p class="gate-over">BÜNDNIS 90/DIE GRÜNEN BERLIN-MITTE</p>
+      <h1 class="gate-title">Feedback zum Wahlkampf 2026 in Berlin-Mitte</h1>
+      <p class="gate-text">Diese Seite ist für Mitglieder. Bitte gib Deinen Zugangscode ein.</p>
+      <form id="gate-form">
+        <input type="password" id="gate-code" placeholder="Zugangscode" autocomplete="off" required>
+        <button type="submit" class="btn">Seite betreten</button>
+        <p class="gate-error" id="gate-error" role="alert"></p>
+      </form>
+      <p class="gate-hint">Entwurf: In dieser Demo akzeptiert jeder Code mit mindestens 4 Zeichen. Später: individueller Code pro Mitglied bzw. Kreisverband.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap brand">
+      <img src="assets/sonnenblume-gelb.svg" alt="" class="brand-flower">
+      <div>
+        <p class="brand-over">BÜNDNIS 90/DIE GRÜNEN BERLIN-MITTE</p>
+        <p class="site-title">Feedback zum Wahlkampf 2026 in Berlin-Mitte</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav" id="main-nav" aria-label="Bereiche">
+    <div class="wrap nav-wrap">
+      <a href="#bewertung" data-view="bewertung">Bewertung</a>
+      <a href="#kommentare" data-view="kommentare">Kommentare</a>
+      <a href="#ranking" data-view="ranking">Ranking</a>
+    </div>
+  </nav>
+
+  <main class="wrap" id="app">
+    <section class="view" id="view-bewertung" aria-label="Bewertung der Wahlkampfthemen"></section>
+    <section class="view hidden" id="view-kommentare" aria-label="Veröffentlichte Kommentare"></section>
+    <section class="view hidden" id="view-ranking" aria-label="Ranking der Themenbereiche"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-wrap">
+      <img src="assets/sonnenblume-gelb.svg" alt="" class="footer-flower">
+      <div>
+        <p class="footer-name">BÜNDNIS 90/DIE GRÜNEN Berlin-Mitte</p>
+        <p class="footer-links">
+          <a href="https://gruene-mitte.de/" target="_blank" rel="noopener">gruene-mitte.de</a> ·
+          <a href="https://www.instagram.com/gruene.mitte/" target="_blank" rel="noopener">Instagram @gruene.mitte</a> ·
+          <a href="#impressum">Impressum</a> ·
+          <a href="#datenschutz">Datenschutz</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

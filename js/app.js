@@ -1,0 +1,403 @@
+'use strict';
+
+const state = {
+  unlocked: false,
+  view: 'bewertung',
+  ratings: {},
+  comments: {},
+  otherActions: [],
+  ranking: new Set(),
+  rankingDone: false,
+  commentFilter: 'alle',
+  demoNoteShown: false
+};
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function allQuestions() {
+  const out = [];
+  SECTIONS.forEach((sec) => sec.questions.forEach((q) => out.push({ section: sec, q })));
+  return out;
+}
+
+function questionTitle(ref) {
+  const group = ref.q.group ? `<span class="q-group">${esc(ref.q.group)}</span>` : '';
+  return `${group}<span class="q-text">${esc(ref.q.text)}</span>`;
+}
+
+function countComments(qid) {
+  const list = state.comments[qid] || [];
+  return list.reduce((n, c) => n + 1 + c.replies.length, 0);
+}
+
+/* ---------- rating widgets ---------- */
+
+function ratingButtons(qid) {
+  const current = state.ratings[qid];
+  return `<div class="scale" role="radiogroup" aria-label="Bewertung">` +
+    SCALE.map((s) => `<button type="button" class="scale-btn${current === s.value ? ' active' : ''}" data-rate="${qid}" data-value="${s.value}" aria-pressed="${current === s.value}"><span class="scale-num">${s.value}</span><span class="scale-label">${esc(s.label)}</span></button>`).join('') +
+    `</div>`;
+}
+
+function commentThread(qid) {
+  const list = state.comments[qid] || [];
+  if (!list.length) return `<p class="comments-empty">Noch keine veröffentlichten Kommentare.</p>`;
+  return list.map((c) => commentCard(qid, c, 0)).join('');
+}
+
+function commentCard(qid, c, depth) {
+  const replies = (c.replies || []).map((r) => commentCard(qid, r, depth + 1)).join('');
+  return `<article class="comment${depth ? ' nested' : ''}">
+    <header><span class="comment-name">${esc(c.name)}</span><span class="comment-meta">veröffentlichter Kommentar</span></header>
+    <p class="comment-text">${esc(c.text)}</p>
+    <div class="comment-actions">
+      <button type="button" class="vote${c.vote === 1 ? ' voted' : ''}" data-vote="${qid}" data-cid="${c.id}" data-dir="up" aria-pressed="${c.vote === 1}">👍 <span>${c.up}</span></button>
+      <button type="button" class="vote${c.vote === -1 ? ' voted' : ''}" data-vote="${qid}" data-cid="${c.id}" data-dir="down" aria-pressed="${c.vote === -1}">👎 <span>${c.down}</span></button>
+      ${depth === 0 ? `<button type="button" class="link-btn" data-reply-toggle="${qid}" data-cid="${c.id}">Kommentieren</button>` : ''}
+    </div>
+    <div class="reply-form hidden" id="reply-${c.id}">
+      <form data-reply-form="${qid}" data-cid="${c.id}">
+        <input type="text" name="name" placeholder="Vor- und Nachname" required>
+        <textarea name="text" rows="2" placeholder="Dein Kommentar zu diesem Beitrag" required></textarea>
+        <button type="submit" class="btn btn-small">Antwort veröffentlichen</button>
+      </form>
+    </div>
+    ${replies}
+  </article>`;
+}
+
+function commentForm(qid) {
+  return `<div class="comment-form hidden" id="comment-form-${qid}">
+    <form data-comment-form="${qid}">
+      <input type="text" name="name" placeholder="Vor- und Nachname *" required>
+      <textarea name="text" rows="3" placeholder="Dein Kommentar … *" required></textarea>
+      <label class="checkbox"><input type="checkbox" name="ok" required> Ich bin damit einverstanden, dass mein Kommentar mit meinem Namen veröffentlicht wird.</label>
+      <button type="submit" class="btn btn-small">Kommentar veröffentlichen</button>
+    </form>
+  </div>`;
+}
+
+function questionBlock(ref) {
+  const { q, section } = ref;
+  const img = section.imagePlaceholder
+    ? `<div class="img-placeholder" aria-hidden="true"><span>Platzhalter</span>Bild des Formats einfügen</div>`
+    : '';
+  const link = q.link
+    ? `<a class="q-link" href="${esc(q.link.url)}" target="_blank" rel="noopener">${esc(q.link.label)} ↗</a>`
+    : '';
+  const freetext = q.freetextLabel
+    ? `<input type="text" class="freetext" placeholder="${esc(q.freetextLabel)}" aria-label="${esc(q.freetextLabel)}">`
+    : '';
+  return `<div class="question" id="${q.id}">
+    ${img}
+    <div class="question-main">
+      <h4 class="question-title">${questionTitle(ref)}</h4>
+      ${link}
+      ${freetext}
+      ${ratingButtons(q.id)}
+      <div class="comment-toggle-row">
+        <button type="button" class="link-btn" data-comments-toggle="${q.id}">💬 Kommentare (<span data-count="${q.id}">${countComments(q.id)}</span>)</button>
+      </div>
+      <div class="comments-area hidden" id="comments-${q.id}">
+        ${commentForm(q.id)}
+        <div class="comments-list" data-list="${q.id}">${commentThread(q.id)}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function sectionBlock(sec) {
+  let lastGroup = null;
+  const parts = [];
+  sec.questions.forEach((q) => {
+    if (q.group && q.group !== lastGroup) {
+      parts.push(`<h3 class="group-title">${esc(q.group)}</h3>`);
+      lastGroup = q.group;
+    } else if (!q.group) {
+      lastGroup = null;
+    }
+    parts.push(questionBlock({ q, section: sec }));
+  });
+  const other = sec.otherActions ? otherActionsBlock() : '';
+  return `<section class="cd-section" id="section-${sec.id}">
+    <div class="section-head"><span class="bars" aria-hidden="true"></span><h2>${esc(sec.title)}</h2></div>
+    <p class="section-intro">${esc(sec.intro)}</p>
+    ${parts.join('')}
+    ${other}
+  </section>`;
+}
+
+function otherActionsBlock() {
+  const entries = state.otherActions.map((e) => `<li><strong>${esc(e.name)}</strong> · ${esc(e.wahlkreis)}<p>${esc(e.feedback)}</p></li>`).join('');
+  return `<div class="other-actions">
+    <h3 class="group-title">Hast Du an anderen Aktionen teilgenommen?</h3>
+    <p>Dann teile Dein Feedback mit uns.</p>
+    <form data-other-form>
+      <input type="text" name="name" placeholder="Name der Aktion *" required>
+      <select name="wahlkreis" required>
+        <option value="" disabled selected>Wahlkreis wählen *</option>
+        ${WAHLKREISE.map((w) => `<option value="${esc(w)}">${esc(w)}</option>`).join('')}
+      </select>
+      <textarea name="feedback" rows="3" placeholder="Dein Feedback zu dieser Aktion *" required></textarea>
+      <button type="submit" class="btn btn-small">Feedback absenden</button>
+    </form>
+    <ul class="other-list">${entries}</ul>
+  </div>`;
+}
+
+/* ---------- comments overview ---------- */
+
+function renderOverview() {
+  const rows = [];
+  allQuestions().forEach((ref) => {
+    (state.comments[ref.q.id] || []).forEach((c) => rows.push({ ref, c }));
+  });
+  const filtered = state.commentFilter === 'alle'
+    ? rows
+    : rows.filter((r) => r.ref.section.id === state.commentFilter);
+  const options = ['<option value="alle">Alle Themenbereiche</option>']
+    .concat(SECTIONS.map((s) => `<option value="${s.id}"${state.commentFilter === s.id ? ' selected' : ''}>${esc(s.title)}</option>`))
+    .join('');
+  const list = filtered.length
+    ? filtered.map((r) => `<article class="comment overview-item">
+        <header><span class="q-group">${esc(r.ref.section.title)}</span><span class="q-text">${esc(r.ref.q.text)}</span></header>
+        <span class="comment-name">${esc(r.c.name)}</span>
+        <p class="comment-text">${esc(r.c.text)}</p>
+        <div class="comment-actions">
+          <span class="vote static">👍 <span>${r.c.up}</span></span>
+          <span class="vote static">👎 <span>${r.c.down}</span></span>
+          <button type="button" class="link-btn" data-goto-question="${r.ref.q.id}">Zur Frage springen</button>
+        </div>
+      </article>`).join('')
+    : '<p class="comments-empty">Keine veröffentlichten Kommentare in diesem Themenbereich.</p>';
+  return `<div class="section-head"><span class="bars" aria-hidden="true"></span><h2>Übersicht der veröffentlichten Kommentare</h2></div>
+    <p class="section-intro">Alle veröffentlichten Kommentare zu den Fragen – inklusive Bewertungen und Antworten.</p>
+    <label class="filter-label">Filtern nach Themenbereich:
+      <select id="comment-filter">${options}</select>
+    </label>
+    <div class="overview-list">${list}</div>`;
+}
+
+/* ---------- ranking ---------- */
+
+function renderRanking() {
+  if (state.rankingDone) {
+    const chosen = RANKING_TOPICS.filter((t) => state.ranking.has(t.id));
+    return `<div class="confirm-panel">
+      <img src="assets/sonnenblume-gelb.svg" alt="" class="confirm-flower">
+      <h2>Danke, Deine Auswahl wurde erfasst!</h2>
+      <p>Die von Dir gewählten Themen werden im Workshop im Rahmen der Break-Outs behandelt:</p>
+      <ul class="confirm-list">${chosen.map((t) => `<li>${esc(t.title)}</li>`).join('')}</ul>
+      <button type="button" class="btn btn-outline" data-ranking-reset>Auswahl ändern</button>
+    </div>`;
+  }
+  const count = state.ranking.size;
+  const cards = RANKING_TOPICS.map((t) => {
+    const active = state.ranking.has(t.id);
+    const disabled = !active && count >= 4;
+    return `<button type="button" class="rank-card${active ? ' active' : ''}${disabled ? ' disabled' : ''}" data-rank="${t.id}" aria-pressed="${active}" ${disabled ? 'disabled' : ''}>
+      <span class="rank-check" aria-hidden="true">✓</span>
+      <span class="rank-title">${esc(t.title)}</span>
+      <span class="rank-desc">${esc(t.desc)}</span>
+    </button>`;
+  }).join('');
+  return `<div class="section-head"><span class="bars" aria-hidden="true"></span><h2>Ranking der Themenbereiche</h2></div>
+    <p class="section-intro">Ähnlich wie beim V-Ranking: Wähle bis zu <strong>4 Themenbereiche</strong> aus. Diese werden im Workshop im Rahmen der Break-Outs behandelt.</p>
+    <p class="rank-count"><strong>${count}</strong> von 4 Themen ausgewählt</p>
+    <div class="rank-grid">${cards}</div>
+    <button type="button" class="btn" data-ranking-submit ${count === 0 ? 'disabled' : ''}>Auswahl bestätigen</button>`;
+}
+
+/* ---------- mounting ---------- */
+
+function renderBewertung() {
+  const demoNote = state.demoNoteShown ? '' :
+    `<div class="demo-note">Statischer Entwurf: Eingaben werden nicht gespeichert und nur lokal in dieser Ansicht angezeigt.</div>`;
+  return demoNote +
+    `<div class="scale-legend">
+      <h3>Antwortskala für alle Fragen</h3>
+      <ol class="legend-list">${SCALE.map((s) => `<li><strong>${s.value}</strong> – ${esc(s.label)}</li>`).join('')}</ol>
+      <p>Zu jeder Frage kann ein Kommentar veröffentlicht werden (Veröffentlichung mit Vor- und Nachnamen). Kommentare können mit 👍/👎 bewertet und beantwortet werden.</p>
+    </div>` +
+    SECTIONS.map(sectionBlock).join('');
+}
+
+function setView(view) {
+  state.view = view;
+  document.querySelectorAll('.view').forEach((v) => v.classList.add('hidden'));
+  const el = document.getElementById('view-' + view);
+  el.classList.remove('hidden');
+  if (view === 'bewertung') el.innerHTML = renderBewertung();
+  if (view === 'kommentare') el.innerHTML = renderOverview();
+  if (view === 'ranking') el.innerHTML = renderRanking();
+  document.querySelectorAll('#main-nav a').forEach((a) => {
+    const active = a.dataset.view === view;
+    a.classList.toggle('active', active);
+    a.setAttribute('aria-current', active ? 'page' : 'false');
+  });
+  window.scrollTo({ top: 0 });
+}
+
+function refreshQuestion(qid) {
+  const block = document.querySelector(`.question#${CSS.escape(qid)} .scale`);
+  if (block) block.outerHTML = ratingButtons(qid);
+  const counter = document.querySelector(`[data-count="${CSS.escape(qid)}"]`);
+  if (counter) counter.textContent = countComments(qid);
+  const list = document.querySelector(`[data-list="${CSS.escape(qid)}"]`);
+  if (list) list.innerHTML = commentThread(qid);
+}
+
+function refreshRanking() {
+  document.getElementById('view-ranking').innerHTML = renderRanking();
+}
+
+/* ---------- events ---------- */
+
+function findComment(qid, cid) {
+  const list = state.comments[qid] || [];
+  for (const c of list) {
+    if (c.id === cid) return c;
+    for (const r of c.replies) if (r.id === cid) return r;
+  }
+  return null;
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-rate],[data-vote],[data-comments-toggle],[data-reply-toggle],[data-rank],[data-ranking-submit],[data-ranking-reset],[data-goto-question],#main-nav a');
+  if (!t) return;
+
+  if (t.matches('#main-nav a')) {
+    e.preventDefault();
+    setView(t.dataset.view);
+    return;
+  }
+  if (t.dataset.rate) {
+    const { rate: qid, value } = t.dataset;
+    state.ratings[qid] = state.ratings[qid] === Number(value) ? null : Number(value);
+    refreshQuestion(qid);
+    return;
+  }
+  if (t.dataset.vote) {
+    const c = findComment(t.dataset.vote, t.dataset.cid);
+    if (c) {
+      const dir = Number(t.dataset.dir);
+      if (c.vote === dir) { c.up -= dir === 1 ? 1 : 0; c.down -= dir === -1 ? 1 : 0; c.vote = 0; }
+      else {
+        if (c.vote === 1) c.up -= 1;
+        if (c.vote === -1) c.down -= 1;
+        c.vote = dir;
+        if (dir === 1) c.up += 1; else c.down += 1;
+      }
+      if (state.view === 'kommentare') setView('kommentare');
+      else refreshQuestion(t.dataset.vote);
+    }
+    return;
+  }
+  if (t.dataset.commentsToggle) {
+    document.getElementById('comments-' + t.dataset.commentsToggle).classList.toggle('hidden');
+    return;
+  }
+  if (t.dataset.replyToggle) {
+    document.getElementById('reply-' + t.dataset.cid).classList.toggle('hidden');
+    return;
+  }
+  if (t.dataset.rank) {
+    const id = t.dataset.rank;
+    if (state.ranking.has(id)) state.ranking.delete(id);
+    else if (state.ranking.size < 4) state.ranking.add(id);
+    refreshRanking();
+    return;
+  }
+  if (t.dataset.rankingSubmit !== undefined) {
+    state.rankingDone = true;
+    refreshRanking();
+    return;
+  }
+  if (t.hasAttribute('data-ranking-reset')) {
+    state.rankingDone = false;
+    refreshRanking();
+    return;
+  }
+  if (t.dataset.gotoQuestion) {
+    setView('bewertung');
+    const target = document.getElementById(t.dataset.gotoQuestion);
+    if (target) {
+      const area = target.querySelector('.comments-area');
+      if (area) area.classList.remove('hidden');
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+});
+
+document.addEventListener('submit', (e) => {
+  const form = e.target;
+  if (form.matches('[data-comment-form]')) {
+    e.preventDefault();
+    const qid = form.dataset.commentForm;
+    const name = form.name.value.trim();
+    const text = form.text.value.trim();
+    (state.comments[qid] = state.comments[qid] || []).unshift({
+      id: 'c' + Math.random().toString(36).slice(2, 9),
+      name, text, up: 0, down: 0, vote: 0, replies: []
+    });
+    form.reset();
+    refreshQuestion(qid);
+    return;
+  }
+  if (form.matches('[data-reply-form]')) {
+    e.preventDefault();
+    const parent = findComment(form.dataset.replyForm, form.dataset.cid);
+    if (parent) {
+      parent.replies.push({
+        id: 'c' + Math.random().toString(36).slice(2, 9),
+        name: form.name.value.trim(),
+        text: form.text.value.trim(),
+        up: 0, down: 0, vote: 0
+      });
+    }
+    refreshQuestion(form.dataset.replyForm);
+    return;
+  }
+  if (form.matches('[data-other-form]')) {
+    e.preventDefault();
+    state.otherActions.push({
+      name: form.name.value.trim(),
+      wahlkreis: form.wahlkreis.value,
+      feedback: form.feedback.value.trim()
+    });
+    const sec = SECTIONS.find((s) => s.otherActions);
+    document.querySelector('#section-' + sec.id + ' .other-actions').outerHTML = otherActionsBlock();
+  }
+});
+
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'comment-filter') {
+    state.commentFilter = e.target.value;
+    document.getElementById('view-kommentare').innerHTML = renderOverview();
+  }
+});
+
+/* ---------- access gate ---------- */
+
+document.getElementById('gate-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const code = document.getElementById('gate-code').value.trim();
+  if (code.length < 4) {
+    document.getElementById('gate-error').textContent = 'Bitte gib einen gültigen Zugangscode ein (Demo: mind. 4 Zeichen).';
+    return;
+  }
+  state.unlocked = true;
+  document.getElementById('gate').classList.add('hidden');
+  document.body.classList.add('unlocked');
+  setView('bewertung');
+});
+
+DEMO_COMMENTS.forEach((d) => {
+  (state.comments[d.qid] = state.comments[d.qid] || []).push({
+    id: 'demo-' + d.qid + '-' + Math.random().toString(36).slice(2, 6),
+    name: d.name, text: d.text, up: d.up, down: d.down, vote: 0,
+    replies: d.replies.map((r) => ({ id: 'r' + Math.random().toString(36).slice(2, 8), name: r.name, text: r.text, up: r.up, down: r.down, vote: 0 }))
+  });
+});
