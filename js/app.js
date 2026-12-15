@@ -186,14 +186,10 @@ function renderOverview() {
     .concat(SECTIONS.map((s) => `<option value="${s.id}"${state.commentFilter === s.id ? ' selected' : ''}>${esc(s.title)}</option>`))
     .join('');
   const list = filtered.length
-    ? filtered.map((r) => `<article class="comment overview-item">
+    ? filtered.map((r) => `<div class="overview-item">
         <header><span class="q-group">${esc(r.ref.section.title)}</span><span class="q-text">${esc(r.ref.q.text)}</span></header>
-        <span class="comment-name">${esc(r.c.name)}</span>
-        <p class="comment-text">${esc(r.c.text)}</p>
-        <div class="comment-actions">
-          <button type="button" class="link-btn" data-goto-question="${r.ref.q.id}">Zur Frage springen</button>
-        </div>
-      </article>`).join('')
+        ${commentCard(r.ref.q.id, r.c, 0)}
+      </div>`).join('')
     : '<p class="comments-empty">Keine veröffentlichten Kommentare in diesem Themenbereich.</p>';
   return `<div class="section-head"><span class="bars" aria-hidden="true"></span><h2>Übersicht der veröffentlichten Kommentare</h2></div>
     <p class="section-intro">Alle veröffentlichten Kommentare zu den Fragen – inklusive Bewertungen und Antworten.</p>
@@ -394,7 +390,8 @@ document.addEventListener('submit', (e) => {
         text: form.text.value.trim()
       });
     }
-    refreshQuestion(form.dataset.replyForm);
+    if (state.view === 'kommentare') setView('kommentare');
+    else refreshQuestion(form.dataset.replyForm);
     return;
   }
   if (form.matches('[data-other-form]')) {
