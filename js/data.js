@@ -36,7 +36,7 @@ const SECTIONS = [
       { id: 'q-fahrrad', text: 'Aktion „Danke, dass ihr Fahrrad fahrt“' },
       { id: 'q-cleanups', text: 'Clean-Ups' },
       { id: 'q-kneipentouren', text: 'Kneipentouren' },
-      { id: 'q-nachbarschaftsfeste', text: 'das Format der Nachbarschaftsfeste allgemein' },
+      { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste' },
       { id: 'q-ort-1', text: 'Ort 1', group: 'Orte der Nachbarschaftsfeste' },
       { id: 'q-martha-ndumbe', text: 'Martha-Ndumbe-Platz', group: 'Orte der Nachbarschaftsfeste' },
       { id: 'q-ottopark', text: 'Ottopark', group: 'Orte der Nachbarschaftsfeste' }
