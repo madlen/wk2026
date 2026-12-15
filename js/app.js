@@ -216,8 +216,8 @@ function renderRanking() {
       <span class="rank-desc">${esc(t.desc)}</span>
     </button>`;
   }).join('');
-  return `<div class="section-head"><span class="bars" aria-hidden="true"></span><h2>Ranking der Themenbereiche</h2></div>
-    <p class="section-intro">Ähnlich wie beim V-Ranking: Wähle bis zu <strong>4 Themenbereiche</strong> aus. Diese werden im Workshop im Rahmen der Break-Outs behandelt.</p>
+  return `<div class="section-head"><span class="bars" aria-hidden="true"></span><h2>Ranking</h2></div>
+    <p class="section-intro">Wähle bis zu <strong>4 Themenbereiche</strong> aus. Diese werden im Workshop im Rahmen der Break-Outs behandelt.</p>
     <p class="rank-count"><strong>${count}</strong> von 4 Themen ausgewählt</p>
     <div class="rank-grid">${cards}</div>
     <button type="button" class="btn" data-ranking-submit ${count === 0 ? 'disabled' : ''}>Auswahl bestätigen</button>`;
