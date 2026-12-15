@@ -75,8 +75,8 @@ function commentCard(qid, c, depth) {
 function commentForm(qid) {
   return `<div class="comment-form hidden" id="comment-form-${qid}">
     <form data-comment-form="${qid}">
-      <input type="text" name="name" placeholder="Vor- und Nachname *" required>
-      <textarea name="text" rows="3" placeholder="Dein Kommentar … *" required></textarea>
+      <input type="text" name="name" placeholder="Vor- und Nachname" required>
+      <textarea name="text" rows="3" placeholder="Dein Kommentar zu diesem Beitrag" required></textarea>
       <label class="checkbox"><input type="checkbox" name="ok" required> Ich bin damit einverstanden, dass mein Kommentar mit meinem Namen veröffentlicht wird.</label>
       <button type="submit" class="btn btn-small">Kommentar veröffentlichen</button>
     </form>
@@ -94,6 +94,7 @@ function questionBlock(ref) {
   const freetext = q.freetextLabel
     ? `<input type="text" class="freetext" placeholder="${esc(q.freetextLabel)}" aria-label="${esc(q.freetextLabel)}">`
     : '';
+  const count = countComments(q.id);
   return `<div class="question" id="${q.id}">
     ${img}
     <div class="question-main">
@@ -102,11 +103,12 @@ function questionBlock(ref) {
       ${freetext}
       ${ratingButtons(q.id)}
       <div class="comment-toggle-row">
-        <button type="button" class="link-btn" data-comments-toggle="${q.id}">💬 Kommentieren (<span data-count="${q.id}">${countComments(q.id)}</span>)</button>
+        <button type="button" class="link-btn" data-comments-toggle="${q.id}">${count ? `💬 Kommentare (${count})` : '💬 Kommentieren'}</button>
       </div>
       <div class="comments-area hidden" id="comments-${q.id}">
-        ${commentForm(q.id)}
         <div class="comments-list" data-list="${q.id}">${commentThread(q.id)}</div>
+        ${count ? `<div class="comment-open-row"><button type="button" class="link-btn" data-comment-open="${q.id}">Kommentieren</button></div>` : ''}
+        ${commentForm(q.id)}
       </div>
     </div>
   </div>`;
@@ -247,12 +249,16 @@ function setView(view) {
 }
 
 function refreshQuestion(qid) {
-  const block = document.querySelector(`.question#${CSS.escape(qid)} .scale`);
-  if (block) block.outerHTML = ratingButtons(qid);
-  const counter = document.querySelector(`[data-count="${CSS.escape(qid)}"]`);
-  if (counter) counter.textContent = countComments(qid);
-  const list = document.querySelector(`[data-list="${CSS.escape(qid)}"]`);
-  if (list) list.innerHTML = commentThread(qid);
+  const ref = allQuestions().find((r) => r.q.id === qid);
+  const el = document.querySelector('.question#' + CSS.escape(qid));
+  if (!ref || !el) return;
+  const area = el.querySelector('.comments-area');
+  const wasOpen = area ? !area.classList.contains('hidden') : false;
+  el.outerHTML = questionBlock(ref);
+  if (wasOpen) {
+    const freshArea = document.querySelector('.question#' + CSS.escape(qid) + ' .comments-area');
+    if (freshArea) freshArea.classList.remove('hidden');
+  }
 }
 
 function refreshRanking() {
@@ -271,7 +277,7 @@ function findComment(qid, cid) {
 }
 
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-rate],[data-vote],[data-comments-toggle],[data-reply-toggle],[data-rank],[data-ranking-submit],[data-ranking-reset],[data-goto-question],#main-nav a');
+  const t = e.target.closest('[data-rate],[data-vote],[data-comments-toggle],[data-comment-open],[data-reply-toggle],[data-rank],[data-ranking-submit],[data-ranking-reset],[data-goto-question],#main-nav a');
   if (!t) return;
 
   if (t.matches('#main-nav a')) {
@@ -302,7 +308,17 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (t.dataset.commentsToggle) {
-    document.getElementById('comments-' + t.dataset.commentsToggle).classList.toggle('hidden');
+    const qid = t.dataset.commentsToggle;
+    const area = document.getElementById('comments-' + qid);
+    const willShow = area.classList.contains('hidden');
+    area.classList.toggle('hidden');
+    if (countComments(qid) === 0) {
+      document.getElementById('comment-form-' + qid).classList.toggle('hidden', !willShow);
+    }
+    return;
+  }
+  if (t.dataset.commentOpen) {
+    document.getElementById('comment-form-' + t.dataset.commentOpen).classList.remove('hidden');
     return;
   }
   if (t.dataset.replyToggle) {
