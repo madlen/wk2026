@@ -231,7 +231,7 @@ main { padding: 1.75rem 1.25rem 3rem; }
   align-items: center;
   gap: .6rem;
 }
-.scale-btn:hover { background: var(--sand); }
+.scale-btn:hover:not(:disabled) { background: var(--sand); }
 .scale-num {
   font-family: var(--font-head);
   font-weight: 900;
@@ -441,6 +441,7 @@ main { padding: 1.75rem 1.25rem 3rem; }
 .legend-list li { margin: .2rem 0; }
 .scale-btn:disabled { cursor: default; }
 .scale-legend .scale { margin: .7rem 0 1rem; }
+.cd-section .scale-static { margin-bottom: 1.3rem; }
 .scale-legend .scale-btn { background: var(--white); }
 .scale-legend .scale-btn .scale-num { background: var(--sand); }
 .scale-legend p { margin: 0; font-size: .9rem; }
