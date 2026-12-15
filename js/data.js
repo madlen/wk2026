@@ -24,6 +24,34 @@ const RANKING_TOPICS = [
 
 const SECTIONS = [
   {
+    id: 'orga',
+    title: 'Wahlkampforganisation',
+    intro: 'Wie bewertest Du die folgenden Aspekte der Wahlkampforganisation auf einer Skala von 1–3?',
+    questions: [
+      { id: 'q-o-aktionstool', text: 'das Aktionstool des Kreisvorstands' },
+      { id: 'q-o-budget-dk', text: 'die Budget-/Mittelvergabe von 6.071,33 € pro Direktkandidat:in', group: 'Budget-/Mittelvergabe' },
+      { id: 'q-o-budget-remlinger', text: 'die Budgetverwendung der Kampagne Stefanie Remlinger', group: 'Budget-/Mittelvergabe' },
+      { id: 'q-o-7tage', text: '„7 Tage, 7 Wahlkreise“ – Tour des Kreisvorstands', group: 'Mobilisierung & Kommunikation – Zentral' },
+      { id: 'q-o-sommerfest', text: 'Sommerfest am Strandbad Plötzensee (mit Landesspitzenkandidat Werner Graf und Bezirksspitzenkandidatin Stefanie Remlinger)', group: 'Mobilisierung & Kommunikation – Zentral' },
+      { id: 'q-o-halbzeit', text: 'Sommerliches Get Together (Halbzeit-Treffen in der Kreisgeschäftsstelle)', group: 'Mobilisierung & Kommunikation – Zentral' },
+      { id: 'q-o-haustueren', text: 'Tag der offenen Haustüren', group: 'Mobilisierung & Kommunikation – Zentral' },
+      { id: 'q-o-newsletter', text: 'Wahlkampf-Newsletter', group: 'Mobilisierung & Kommunikation – Zentral' },
+      { id: 'q-o-info-kanal', text: 'Signal Gruppe: KV Info-Kanal', group: 'Mobilisierung & Kommunikation – Zentral' },
+      { id: 'q-o-chat-kanal', text: 'Signal Gruppe: KV Chat-Kanal', group: 'Mobilisierung & Kommunikation – Zentral' },
+      { id: 'q-o-plakate-anzahl', text: 'Anzahl der Plakate (3.000)', group: 'Mobilisierung & Kommunikation – Plakatieren (zentral)' },
+      { id: 'q-o-plakate-faeden', text: 'Fädeln (Freitag)', group: 'Mobilisierung & Kommunikation – Plakatieren (zentral)' },
+      { id: 'q-o-plakate-aufhaengen', text: 'Aufhängen (Samstag)', group: 'Mobilisierung & Kommunikation – Plakatieren (zentral)' },
+      { id: 'q-o-plakate-abhaengen', text: 'Abhängen (verschiedene Tage)', group: 'Mobilisierung & Kommunikation – Plakatieren (zentral)' },
+      { id: 'q-o-d-name', text: 'Name', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' },
+      { id: 'q-o-d-plakatieren', text: 'Plakatieren', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' },
+      { id: 'q-o-d-wk-name', text: 'Wahlkreis + Name', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' },
+      { id: 'q-o-d-zusatz', text: 'Anzahl zusätzlicher Plakate', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' },
+      { id: 'q-o-d-faeden', text: 'Fädeln', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' },
+      { id: 'q-o-d-aufhaengen', text: 'Aufhängen', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' },
+      { id: 'q-o-d-abhaengen', text: 'Abhängen', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' }
+    ]
+  },
+  {
     id: 'aktionen',
     title: 'Wahlkampfaktionen',
     intro: 'Wie bewertest Du die folgenden Wahlkampfaktionen auf einer Skala von 1–3?',
@@ -104,34 +132,6 @@ const SECTIONS = [
       { id: 'q-m-direkt', text: 'Merchandising der Direktkandidat:innen', group: 'Direktkandidat:in', freetextLabel: 'Welches Material / welche Aktion meinst Du?' }
     ]
   },
-  {
-    id: 'orga',
-    title: 'Wahlkampforganisation',
-    intro: 'Wie bewertest Du die folgenden Aspekte der Wahlkampforganisation auf einer Skala von 1–3?',
-    questions: [
-      { id: 'q-o-aktionstool', text: 'das Aktionstool des Kreisvorstands' },
-      { id: 'q-o-budget-dk', text: 'die Budget-/Mittelvergabe von 6.071,33 € pro Direktkandidat:in', group: 'Budget-/Mittelvergabe' },
-      { id: 'q-o-budget-remlinger', text: 'die Budgetverwendung der Kampagne Stefanie Remlinger', group: 'Budget-/Mittelvergabe' },
-      { id: 'q-o-7tage', text: '„7 Tage, 7 Wahlkreise“ – Tour des Kreisvorstands', group: 'Mobilisierung & Kommunikation – Zentral' },
-      { id: 'q-o-sommerfest', text: 'Sommerfest am Strandbad Plötzensee (mit Landesspitzenkandidat Werner Graf und Bezirksspitzenkandidatin Stefanie Remlinger)', group: 'Mobilisierung & Kommunikation – Zentral' },
-      { id: 'q-o-halbzeit', text: 'Sommerliches Get Together (Halbzeit-Treffen in der Kreisgeschäftsstelle)', group: 'Mobilisierung & Kommunikation – Zentral' },
-      { id: 'q-o-haustueren', text: 'Tag der offenen Haustüren', group: 'Mobilisierung & Kommunikation – Zentral' },
-      { id: 'q-o-newsletter', text: 'Wahlkampf-Newsletter', group: 'Mobilisierung & Kommunikation – Zentral' },
-      { id: 'q-o-info-kanal', text: 'Signal Gruppe: KV Info-Kanal', group: 'Mobilisierung & Kommunikation – Zentral' },
-      { id: 'q-o-chat-kanal', text: 'Signal Gruppe: KV Chat-Kanal', group: 'Mobilisierung & Kommunikation – Zentral' },
-      { id: 'q-o-plakate-anzahl', text: 'Anzahl der Plakate (3.000)', group: 'Mobilisierung & Kommunikation – Plakatieren (zentral)' },
-      { id: 'q-o-plakate-faeden', text: 'Fädeln (Freitag)', group: 'Mobilisierung & Kommunikation – Plakatieren (zentral)' },
-      { id: 'q-o-plakate-aufhaengen', text: 'Aufhängen (Samstag)', group: 'Mobilisierung & Kommunikation – Plakatieren (zentral)' },
-      { id: 'q-o-plakate-abhaengen', text: 'Abhängen (verschiedene Tage)', group: 'Mobilisierung & Kommunikation – Plakatieren (zentral)' },
-      { id: 'q-o-d-name', text: 'Name', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' },
-      { id: 'q-o-d-plakatieren', text: 'Plakatieren', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' },
-      { id: 'q-o-d-wk-name', text: 'Wahlkreis + Name', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' },
-      { id: 'q-o-d-zusatz', text: 'Anzahl zusätzlicher Plakate', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' },
-      { id: 'q-o-d-faeden', text: 'Fädeln', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' },
-      { id: 'q-o-d-aufhaengen', text: 'Aufhängen', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' },
-      { id: 'q-o-d-abhaengen', text: 'Abhängen', group: 'Mobilisierung & Kommunikation – Dezentral (Signal-Kanal Direktkandidat:in)' }
-    ]
-  }
 ];
 
 const DEMO_COMMENTS = [
