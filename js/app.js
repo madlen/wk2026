@@ -34,10 +34,14 @@ function countComments(qid) {
 
 /* ---------- rating widgets ---------- */
 
+function scaleLabelHtml(label) {
+  return esc(label).replace('nicht', '<strong>nicht</strong>').replace('Übertrifft', '<strong>Übertrifft</strong>');
+}
+
 function ratingButtons(qid) {
   const current = state.ratings[qid];
   return `<div class="scale" role="radiogroup" aria-label="Bewertung">` +
-    SCALE.map((s) => `<button type="button" class="scale-btn${current === s.value ? ' active' : ''}" data-rate="${qid}" data-value="${s.value}" aria-pressed="${current === s.value}"><span class="scale-num">${s.value}</span><span class="scale-label">${esc(s.label)}</span></button>`).join('') +
+    SCALE.map((s) => `<button type="button" class="scale-btn${current === s.value ? ' active' : ''}" data-rate="${qid}" data-value="${s.value}" aria-pressed="${current === s.value}"><span class="scale-num">${s.value}</span><span class="scale-label">${scaleLabelHtml(s.label)}</span></button>`).join('') +
     `</div>`;
 }
 
@@ -53,9 +57,9 @@ function commentCard(qid, c, depth) {
     <header><span class="comment-name">${esc(c.name)}</span><span class="comment-meta">veröffentlichter Kommentar</span></header>
     <p class="comment-text">${esc(c.text)}</p>
     <div class="comment-actions">
-      <button type="button" class="vote${c.vote === 1 ? ' voted' : ''}" data-vote="${qid}" data-cid="${c.id}" data-dir="up" aria-pressed="${c.vote === 1}">👍 <span>${c.up}</span></button>
-      <button type="button" class="vote${c.vote === -1 ? ' voted' : ''}" data-vote="${qid}" data-cid="${c.id}" data-dir="down" aria-pressed="${c.vote === -1}">👎 <span>${c.down}</span></button>
-      ${depth === 0 ? `<button type="button" class="link-btn" data-reply-toggle="${qid}" data-cid="${c.id}">Kommentieren</button>` : ''}
+      <button type="button" class="vote${c.vote === 1 ? ' voted' : ''}" data-vote="${qid}" data-cid="${c.id}" data-dir="1" aria-pressed="${c.vote === 1}">👍 <span>${c.up}</span></button>
+      <button type="button" class="vote${c.vote === -1 ? ' voted' : ''}" data-vote="${qid}" data-cid="${c.id}" data-dir="-1" aria-pressed="${c.vote === -1}">👎 <span>${c.down}</span></button>
+      ${depth === 0 ? `<button type="button" class="link-btn" data-reply-toggle="${qid}" data-cid="${c.id}">Antworten</button>` : ''}
     </div>
     <div class="reply-form hidden" id="reply-${c.id}">
       <form data-reply-form="${qid}" data-cid="${c.id}">
@@ -98,7 +102,7 @@ function questionBlock(ref) {
       ${freetext}
       ${ratingButtons(q.id)}
       <div class="comment-toggle-row">
-        <button type="button" class="link-btn" data-comments-toggle="${q.id}">💬 Kommentare (<span data-count="${q.id}">${countComments(q.id)}</span>)</button>
+        <button type="button" class="link-btn" data-comments-toggle="${q.id}">💬 Kommentieren (<span data-count="${q.id}">${countComments(q.id)}</span>)</button>
       </div>
       <div class="comments-area hidden" id="comments-${q.id}">
         ${commentForm(q.id)}
@@ -217,8 +221,10 @@ function renderBewertung() {
     `<div class="demo-note">Statischer Entwurf: Eingaben werden nicht gespeichert und nur lokal in dieser Ansicht angezeigt.</div>`;
   return demoNote +
     `<div class="scale-legend">
-      <h3>Antwortskala für alle Fragen</h3>
-      <ol class="legend-list">${SCALE.map((s) => `<li><strong>${s.value}</strong> – ${esc(s.label)}</li>`).join('')}</ol>
+      <h3>Skala zur Beantwortung der Fragen</h3>
+      <div class="scale legend-scale">` +
+      SCALE.map((s) => `<button type="button" class="scale-btn" disabled><span class="scale-num">${s.value}</span><span class="scale-label">${scaleLabelHtml(s.label)}</span></button>`).join('') +
+      `</div>
       <p>Zu jeder Frage kann ein Kommentar veröffentlicht werden (Veröffentlichung mit Vor- und Nachnamen). Kommentare können mit 👍/👎 bewertet und beantwortet werden.</p>
     </div>` +
     SECTIONS.map(sectionBlock).join('');
