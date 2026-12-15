@@ -128,7 +128,7 @@ const SECTIONS = [
       { id: 'q-m-flaschenoeffner', text: 'Flaschenöffner', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
       { id: 'q-m-gummitierchen', text: 'Gummitierchen', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
       { id: 'q-m-faecher', text: 'Fächer', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
-      { id: 'q-m-kresse', text: 'Kressesamen', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
+      { id: 'q-m-kresse', text: 'Samentütchen (Kresse / Sonnenblumen)', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
       { id: 'q-m-direkt', text: 'Merchandising der Direktkandidat:innen', group: 'Direktkandidat:in', freetextLabel: 'Welches Material / welche Aktion meinst Du?' }
     ]
   },
