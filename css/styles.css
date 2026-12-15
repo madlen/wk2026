@@ -131,6 +131,44 @@ main { padding: 1.75rem 1.25rem 3rem; }
   gap: .8rem;
   margin: 2.4rem 0 .4rem;
 }
+.section-toggle-h { margin: 2.2rem 0 .5rem; }
+.cd-section:first-of-type .section-toggle-h { margin-top: 1.6rem; }
+.section-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-head);
+  color: var(--tanne);
+}
+.section-toggle:hover .section-toggle-title { color: var(--klee); }
+.section-toggle-title {
+  font-family: var(--font-head);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(1.25rem, 3.5vw, 1.8rem);
+  line-height: 1.1;
+}
+.section-count {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-top: .28em;
+  flex: none;
+}
+.section-arrow {
+  margin-left: auto;
+  font-size: 1.3rem;
+  line-height: 1;
+  margin-top: .18em;
+  flex: none;
+}
+.section-body.hidden { display: none; }
 .view > .section-head:first-child,
 .scale-legend + .cd-section .section-head,
 .demo-note + .scale-legend { margin-top: 0; }

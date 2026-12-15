@@ -9,6 +9,7 @@ const state = {
   ranking: new Set(),
   rankingDone: false,
   commentFilter: 'alle',
+  expanded: new Set(),
   demoNoteShown: false
 };
 
@@ -120,6 +121,11 @@ function questionBlock(ref) {
   </div>`;
 }
 
+function sectionCounter(sec) {
+  const rated = sec.questions.filter((q) => state.ratings[q.id]).length;
+  return `(${rated}/${sec.questions.length})`;
+}
+
 function sectionBlock(sec) {
   let lastGroup = null;
   const parts = [];
@@ -133,12 +139,20 @@ function sectionBlock(sec) {
     parts.push(questionBlock({ q, section: sec }));
   });
   const other = sec.otherActions ? otherActionsBlock() : '';
+  const open = state.expanded.has(sec.id);
   return `<section class="cd-section" id="section-${sec.id}">
-    <div class="section-head"><span class="bars" aria-hidden="true"></span><h2>${esc(sec.title)}</h2></div>
-    <p class="section-intro">${esc(sec.intro)}</p>
-    ${scaleRow()}
-    ${parts.join('')}
-    ${other}
+    <h2 class="section-toggle-h"><button type="button" class="section-toggle" data-section-toggle="${sec.id}" aria-expanded="${open}" aria-controls="section-body-${sec.id}">
+      <span class="bars" aria-hidden="true"></span>
+      <span class="section-toggle-title">${esc(sec.title)}</span>
+      <span class="section-count" data-section-count="${sec.id}">${sectionCounter(sec)}</span>
+      <span class="section-arrow" aria-hidden="true">${open ? '▾' : '▸'}</span>
+    </button></h2>
+    <div class="section-body${open ? '' : ' hidden'}" id="section-body-${sec.id}">
+      <p class="section-intro">${esc(sec.intro)}</p>
+      ${scaleRow()}
+      ${parts.join('')}
+      ${other}
+    </div>
   </section>`;
 }
 
@@ -270,6 +284,13 @@ function refreshRanking() {
   document.getElementById('view-ranking').innerHTML = renderRanking();
 }
 
+function updateSectionCounter(qid) {
+  const sec = SECTIONS.find((s) => s.questions.some((q) => q.id === qid));
+  if (!sec) return;
+  const el = document.querySelector('[data-section-count="' + sec.id + '"]');
+  if (el) el.textContent = sectionCounter(sec);
+}
+
 /* ---------- events ---------- */
 
 function findComment(qid, cid) {
@@ -282,7 +303,7 @@ function findComment(qid, cid) {
 }
 
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-rate],[data-vote],[data-comments-toggle],[data-comment-open],[data-reply-toggle],[data-rank],[data-ranking-submit],[data-ranking-reset],[data-goto-question],#main-nav a');
+  const t = e.target.closest('[data-rate],[data-vote],[data-comments-toggle],[data-comment-open],[data-reply-toggle],[data-rank],[data-ranking-submit],[data-ranking-reset],[data-goto-question],[data-section-toggle],#main-nav a');
   if (!t) return;
 
   if (t.matches('#main-nav a')) {
@@ -290,10 +311,20 @@ document.addEventListener('click', (e) => {
     setView(t.dataset.view);
     return;
   }
+  if (t.dataset.sectionToggle) {
+    const id = t.dataset.sectionToggle;
+    const open = !state.expanded.has(id);
+    if (open) state.expanded.add(id); else state.expanded.delete(id);
+    document.getElementById('section-body-' + id).classList.toggle('hidden', !open);
+    t.setAttribute('aria-expanded', String(open));
+    t.querySelector('.section-arrow').textContent = open ? '▾' : '▸';
+    return;
+  }
   if (t.dataset.rate) {
     const { rate: qid, value } = t.dataset;
     state.ratings[qid] = state.ratings[qid] === Number(value) ? null : Number(value);
     refreshQuestion(qid);
+    updateSectionCounter(qid);
     return;
   }
   if (t.dataset.vote) {
