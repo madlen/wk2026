@@ -38,10 +38,16 @@ function scaleLabelHtml(label) {
   return esc(label).replace('nicht', '<strong>nicht</strong>').replace('Übertrifft', '<strong>Übertrifft</strong>');
 }
 
+function scaleRow() {
+  return `<div class="scale scale-static">` +
+    SCALE.map((s) => `<button type="button" class="scale-btn" disabled tabindex="-1"><span class="scale-num">${s.value}</span><span class="scale-label">${scaleLabelHtml(s.label)}</span></button>`).join('') +
+    `</div>`;
+}
+
 function ratingButtons(qid) {
   const current = state.ratings[qid];
   return `<div class="scale" role="radiogroup" aria-label="Bewertung">` +
-    SCALE.map((s) => `<button type="button" class="scale-btn${current === s.value ? ' active' : ''}" data-rate="${qid}" data-value="${s.value}" aria-pressed="${current === s.value}"><span class="scale-num">${s.value}</span><span class="scale-label">${scaleLabelHtml(s.label)}</span></button>`).join('') +
+    SCALE.map((s) => `<button type="button" class="scale-btn compact${current === s.value ? ' active' : ''}" data-rate="${qid}" data-value="${s.value}" aria-pressed="${current === s.value}" aria-label="${s.value} – ${esc(s.label)}" title="${esc(s.label)}"><span class="scale-num">${s.value}</span></button>`).join('') +
     `</div>`;
 }
 
@@ -130,6 +136,7 @@ function sectionBlock(sec) {
   return `<section class="cd-section" id="section-${sec.id}">
     <div class="section-head"><span class="bars" aria-hidden="true"></span><h2>${esc(sec.title)}</h2></div>
     <p class="section-intro">${esc(sec.intro)}</p>
+    ${scaleRow()}
     ${parts.join('')}
     ${other}
   </section>`;
@@ -224,10 +231,8 @@ function renderBewertung() {
   return demoNote +
     `<div class="scale-legend">
       <h3>Skala zur Beantwortung der Fragen</h3>
-      <div class="scale legend-scale">` +
-      SCALE.map((s) => `<button type="button" class="scale-btn" disabled><span class="scale-num">${s.value}</span><span class="scale-label">${scaleLabelHtml(s.label)}</span></button>`).join('') +
-      `</div>
-      <p>Zu jeder Frage kann ein Kommentar veröffentlicht werden (Veröffentlichung mit Vor- und Nachnamen). Kommentare können mit 👍/👎 bewertet und beantwortet werden.</p>
+      ${scaleRow()}
+      <p>Zu jeder Frage kann ein Kommentar (mit Name) veröffentlicht werden. Veröffentlichte Kommentare können mit 👍 oder 👎 bewertet und einzeln kommentiert werden.</p>
     </div>` +
     SECTIONS.map(sectionBlock).join('');
 }
