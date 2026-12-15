@@ -334,7 +334,9 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (t.dataset.replyToggle) {
-    document.getElementById('reply-' + t.dataset.cid).classList.toggle('hidden');
+    const view = document.getElementById('view-' + state.view);
+    const form = view.querySelector('#reply-' + CSS.escape(t.dataset.cid));
+    if (form) form.classList.toggle('hidden');
     return;
   }
   if (t.dataset.rank) {
