@@ -37,7 +37,7 @@ const SECTIONS = [
       { id: 'q-cleanups', text: 'Clean-Ups' },
       { id: 'q-kneipentouren', text: 'Kneipentouren' },
       { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste' },
-      { id: 'q-ort-1', text: 'Ort 1', group: 'Orte der Nachbarschaftsfeste' },
+      { id: 'q-ort-1', text: 'Arkonaplatz', group: 'Orte der Nachbarschaftsfeste' },
       { id: 'q-martha-ndumbe', text: 'Martha-Ndumbe-Platz', group: 'Orte der Nachbarschaftsfeste' },
       { id: 'q-ottopark', text: 'Ottopark', group: 'Orte der Nachbarschaftsfeste' }
     ],
@@ -139,23 +139,20 @@ const DEMO_COMMENTS = [
     qid: 'q-haustuer-klassisch',
     name: 'Anna Beispiel',
     text: 'Der klassische Haustürwahlkampf war super organisiert, die Bezirke waren gut aufgeteilt. Gerne mehr davon!',
-    up: 4, down: 1,
     replies: [
-      { name: 'Tobias Muster', text: 'Stimme zu – am besten hat mir die Kurzschu­lung am Anfang gefallen.', up: 2, down: 0 }
+      { name: 'Tobias Muster', text: 'Stimme zu – am besten hat mir die Kurzschu­lung am Anfang gefallen.' }
     ]
   },
   {
     qid: 'q-grossflaechen',
     name: 'Jonas Demo',
     text: 'Die Großflächen in den U-Bahnstationen waren sehr präsent. Bei den Litfaßsäulen hätte ich mir mehr Standorte im Wedding gewünscht.',
-    up: 3, down: 0,
     replies: []
   },
   {
     qid: 'q-m-kresse',
     name: 'Clara Test',
     text: 'Die Kressesamen waren auf den Festen ein voller Erfolg – viele Gespräche dadurch entstanden.',
-    up: 5, down: 0,
     replies: []
   }
 ];

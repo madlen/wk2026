@@ -359,19 +359,6 @@ main { padding: 1.75rem 1.25rem 3rem; }
 .comment-meta { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; opacity: .65; }
 .comment-text { margin: 0 0 .5rem; font-size: .95rem; }
 .comment-actions { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
-.vote {
-  border: 2px solid var(--tanne);
-  background: var(--white);
-  border-radius: 999px;
-  padding: .15rem .7rem;
-  font-family: var(--font-body);
-  font-size: .85rem;
-  cursor: pointer;
-  color: var(--tanne);
-}
-.vote:hover { background: var(--sand); }
-.vote.voted { background: var(--tanne); color: var(--sand); border-color: var(--tanne); }
-.vote.static { cursor: default; }
 .reply-form { margin-top: .6rem; }
 
 /* ---------- Übersichtsseite ---------- */

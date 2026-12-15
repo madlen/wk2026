@@ -64,8 +64,6 @@ function commentCard(qid, c, depth) {
     <header><span class="comment-name">${esc(c.name)}</span><span class="comment-meta">veröffentlichter Kommentar</span></header>
     <p class="comment-text">${esc(c.text)}</p>
     <div class="comment-actions">
-      <button type="button" class="vote${c.vote === 1 ? ' voted' : ''}" data-vote="${qid}" data-cid="${c.id}" data-dir="1" aria-pressed="${c.vote === 1}">👍 <span>${c.up}</span></button>
-      <button type="button" class="vote${c.vote === -1 ? ' voted' : ''}" data-vote="${qid}" data-cid="${c.id}" data-dir="-1" aria-pressed="${c.vote === -1}">👎 <span>${c.down}</span></button>
       ${depth === 0 ? `<button type="button" class="link-btn" data-reply-toggle="${qid}" data-cid="${c.id}">Antworten</button>` : ''}
     </div>
     <div class="reply-form hidden" id="reply-${c.id}">
@@ -193,8 +191,6 @@ function renderOverview() {
         <span class="comment-name">${esc(r.c.name)}</span>
         <p class="comment-text">${esc(r.c.text)}</p>
         <div class="comment-actions">
-          <span class="vote static">👍 <span>${r.c.up}</span></span>
-          <span class="vote static">👎 <span>${r.c.down}</span></span>
           <button type="button" class="link-btn" data-goto-question="${r.ref.q.id}">Zur Frage springen</button>
         </div>
       </article>`).join('')
@@ -246,7 +242,7 @@ function renderBewertung() {
     `<div class="scale-legend">
       <h3>Skala zur Beantwortung der Fragen</h3>
       ${scaleRow()}
-      <p>Zu jeder Frage kann ein Kommentar (mit Name) veröffentlicht werden. Veröffentlichte Kommentare können mit 👍 oder 👎 bewertet und einzeln kommentiert werden.</p>
+      <p>Zu jeder Frage kann ein Kommentar (mit Name) veröffentlicht werden. Veröffentlichte Kommentare können ebenfalls kommentiert werden.</p>
     </div>` +
     SECTIONS.map(sectionBlock).join('');
 }
@@ -303,7 +299,7 @@ function findComment(qid, cid) {
 }
 
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-rate],[data-vote],[data-comments-toggle],[data-comment-open],[data-reply-toggle],[data-rank],[data-ranking-submit],[data-ranking-reset],[data-goto-question],[data-section-toggle],#main-nav a');
+  const t = e.target.closest('[data-rate],[data-comments-toggle],[data-comment-open],[data-reply-toggle],[data-rank],[data-ranking-submit],[data-ranking-reset],[data-goto-question],[data-section-toggle],#main-nav a');
   if (!t) return;
 
   if (t.matches('#main-nav a')) {
@@ -325,22 +321,6 @@ document.addEventListener('click', (e) => {
     state.ratings[qid] = state.ratings[qid] === Number(value) ? null : Number(value);
     refreshQuestion(qid);
     updateSectionCounter(qid);
-    return;
-  }
-  if (t.dataset.vote) {
-    const c = findComment(t.dataset.vote, t.dataset.cid);
-    if (c) {
-      const dir = Number(t.dataset.dir);
-      if (c.vote === dir) { c.up -= dir === 1 ? 1 : 0; c.down -= dir === -1 ? 1 : 0; c.vote = 0; }
-      else {
-        if (c.vote === 1) c.up -= 1;
-        if (c.vote === -1) c.down -= 1;
-        c.vote = dir;
-        if (dir === 1) c.up += 1; else c.down += 1;
-      }
-      if (state.view === 'kommentare') setView('kommentare');
-      else refreshQuestion(t.dataset.vote);
-    }
     return;
   }
   if (t.dataset.commentsToggle) {
@@ -398,7 +378,7 @@ document.addEventListener('submit', (e) => {
     const text = form.text.value.trim();
     (state.comments[qid] = state.comments[qid] || []).unshift({
       id: 'c' + Math.random().toString(36).slice(2, 9),
-      name, text, up: 0, down: 0, vote: 0, replies: []
+      name, text, replies: []
     });
     form.reset();
     refreshQuestion(qid);
@@ -411,8 +391,7 @@ document.addEventListener('submit', (e) => {
       parent.replies.push({
         id: 'c' + Math.random().toString(36).slice(2, 9),
         name: form.name.value.trim(),
-        text: form.text.value.trim(),
-        up: 0, down: 0, vote: 0
+        text: form.text.value.trim()
       });
     }
     refreshQuestion(form.dataset.replyForm);
@@ -455,7 +434,7 @@ document.getElementById('gate-form').addEventListener('submit', (e) => {
 DEMO_COMMENTS.forEach((d) => {
   (state.comments[d.qid] = state.comments[d.qid] || []).push({
     id: 'demo-' + d.qid + '-' + Math.random().toString(36).slice(2, 6),
-    name: d.name, text: d.text, up: d.up, down: d.down, vote: 0,
-    replies: d.replies.map((r) => ({ id: 'r' + Math.random().toString(36).slice(2, 8), name: r.name, text: r.text, up: r.up, down: r.down, vote: 0 }))
+    name: d.name, text: d.text,
+    replies: d.replies.map((r) => ({ id: 'r' + Math.random().toString(36).slice(2, 8), name: r.name, text: r.text }))
   });
 });
