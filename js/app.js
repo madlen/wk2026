@@ -334,8 +334,8 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (t.dataset.replyToggle) {
-    const view = document.getElementById('view-' + state.view);
-    const form = view.querySelector('#reply-' + CSS.escape(t.dataset.cid));
+    const card = t.closest('.comment');
+    const form = card && card.querySelector('.reply-form');
     if (form) form.classList.toggle('hidden');
     return;
   }
@@ -372,8 +372,8 @@ document.addEventListener('submit', (e) => {
   if (form.matches('[data-comment-form]')) {
     e.preventDefault();
     const qid = form.dataset.commentForm;
-    const name = form.name.value.trim();
-    const text = form.text.value.trim();
+    const name = form.elements.namedItem('name').value.trim();
+    const text = form.elements.namedItem('text').value.trim();
     (state.comments[qid] = state.comments[qid] || []).unshift({
       id: 'c' + Math.random().toString(36).slice(2, 9),
       name, text, replies: []
@@ -388,8 +388,8 @@ document.addEventListener('submit', (e) => {
     if (parent) {
       parent.replies.push({
         id: 'c' + Math.random().toString(36).slice(2, 9),
-        name: form.name.value.trim(),
-        text: form.text.value.trim()
+        name: form.elements.namedItem('name').value.trim(),
+        text: form.elements.namedItem('text').value.trim()
       });
     }
     if (state.view === 'kommentare') setView('kommentare');
@@ -399,9 +399,9 @@ document.addEventListener('submit', (e) => {
   if (form.matches('[data-other-form]')) {
     e.preventDefault();
     state.otherActions.push({
-      name: form.name.value.trim(),
-      wahlkreis: form.wahlkreis.value,
-      feedback: form.feedback.value.trim()
+      name: form.elements.namedItem('name').value.trim(),
+      wahlkreis: form.elements.namedItem('wahlkreis').value,
+      feedback: form.elements.namedItem('feedback').value.trim()
     });
     const sec = SECTIONS.find((s) => s.otherActions);
     document.querySelector('#section-' + sec.id + ' .other-actions').outerHTML = otherActionsBlock();
