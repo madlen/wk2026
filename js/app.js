@@ -90,7 +90,7 @@ function commentForm(qid) {
 
 function questionBlock(ref) {
   const { q, section } = ref;
-  const img = section.imagePlaceholder
+  const img = section.imagePlaceholder && q.image !== false
     ? `<div class="img-placeholder" aria-hidden="true"><span>Platzhalter</span>Bild des Formats einfügen</div>`
     : '';
   const link = q.link
@@ -126,8 +126,15 @@ function sectionCounter(sec) {
 
 function sectionBlock(sec) {
   let lastGroup = null;
+  let lastSub = null;
   const parts = [];
   sec.questions.forEach((q) => {
+    if (q.subsection && q.subsection !== lastSub) {
+      parts.push(`<h3 class="group-title subsection-title">${esc(q.subsection)}</h3>`);
+      lastSub = q.subsection;
+    } else if (!q.subsection) {
+      lastSub = null;
+    }
     if (q.group && q.group !== lastGroup) {
       parts.push(`<h3 class="group-title">${esc(q.group)}</h3>`);
       lastGroup = q.group;
