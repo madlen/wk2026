@@ -434,7 +434,7 @@ document.getElementById('gate-form').addEventListener('submit', (e) => {
   state.unlocked = true;
   document.getElementById('gate').classList.add('hidden');
   document.body.classList.add('unlocked');
-  setView('bewertung');
+  setView('info');
 });
 
 DEMO_COMMENTS.forEach((d) => {
