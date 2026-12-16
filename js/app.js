@@ -214,7 +214,7 @@ function renderRanking() {
     return `<div class="confirm-panel">
       <img src="assets/sonnenblume-gelb.svg" alt="" class="confirm-flower">
       <h2>Danke, Deine Auswahl wurde erfasst!</h2>
-      <p>Die von Dir gewählten Themen werden im Workshop im Rahmen der Break-Outs behandelt:</p>
+      <p>Die folgenden von Dir gewählten Workshop-Vorschläge fließen in das Ranking ein. Erreichen sie unter allen abgegeben Stimmen die Mehrheit, werden sie im Rahmen der Break-Outs behandelt:</p>
       <ul class="confirm-list">${chosen.map((t) => `<li>${esc(t.title)}</li>`).join('')}</ul>
       <button type="button" class="btn btn-outline" data-ranking-reset>Auswahl ändern</button>
     </div>`;
