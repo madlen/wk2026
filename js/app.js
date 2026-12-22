@@ -230,7 +230,7 @@ function renderRanking() {
     </button>`;
   }).join('');
   return `<div class="section-head"><span class="bars" aria-hidden="true"></span><h2>Ranking</h2></div>
-    <p class="section-intro">Als Kreisvorstand werden wir im Anschluss einen Workshop organisieren, inklusive 2 interaktiven Break-Out Sessions. Ziel dieser beiden Sessions: gemeinsame neue Ideen für künftige Wahlkämpfe erarbeiten. Wähle aus den genannten Optionen bis zu zwei Favoriten aus.</p>
+    <p class="section-intro">Als Kreisvorstand organisieren wir im Anschluss einen Workshop mit 2 interaktiven Break-Out Sessions. Ziel: gemeinsam neue Ideen für künftige Wahlkämpfe erarbeiten. Wähle dazu bis zu zwei Optionen aus.</p>
     <p class="rank-count"><strong>${count}</strong> von 2 Themen ausgewählt</p>
     <div class="rank-grid">${cards}</div>
     <button type="button" class="btn" data-ranking-submit ${count === 0 ? 'disabled' : ''}>Auswahl bestätigen</button>`;
