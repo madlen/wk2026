@@ -89,8 +89,11 @@ function commentForm(qid) {
 
 function questionBlock(ref) {
   const { q, section } = ref;
+  const imgHtml = (src) => `<img class="question-img" src="${esc(src)}" alt="Plakat: ${esc(q.text)}">`;
   const img = q.image
-    ? `<img class="question-img" src="${esc(q.image)}" alt="Plakat: ${esc(q.text)}">`
+    ? imgHtml(q.image)
+    : q.images && q.images.length
+    ? `<div class="question-imgs">${q.images.map(imgHtml).join('')}</div>`
     : section.imagePlaceholder && q.image !== false
     ? `<div class="img-placeholder" aria-hidden="true"><span>Platzhalter</span>Bild des Formats einfügen</div>`
     : '';
