@@ -99,10 +99,14 @@ function questionBlock(ref) {
     ? `<input type="text" class="freetext" placeholder="${esc(q.freetextLabel)}" aria-label="${esc(q.freetextLabel)}">`
     : '';
   const count = countComments(q.id);
+  const subtext = q.subtext
+    ? `<p class="q-subtext">${esc(q.subtext)}</p>`
+    : '';
   return `<div class="question" id="${q.id}">
     ${img}
     <div class="question-main">
       <h4 class="question-title">${questionTitle(ref)}</h4>
+      ${subtext}
       ${link}
       ${freetext}
       ${ratingButtons(q.id)}
