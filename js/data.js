@@ -26,7 +26,7 @@ const SECTIONS = [
     title: 'Wahlkampforganisation',
     intro: 'Wie bewertest Du die folgenden Aspekte der Wahlkampforganisation auf einer Skala von 1–3?',
     questions: [
-      { id: 'q-o-aktionstool', text: 'das Aktionstool des Kreisvorstands' },
+      { id: 'q-o-aktionstool', text: 'das Aktionstool des Kreisvorstands', group: 'Mobilisierung & Kommunikation – Zentral' },
       { id: 'q-o-7tage', text: '„7 Tage, 7 Wahlkreise“ – Tour des Kreisvorstands', group: 'Mobilisierung & Kommunikation – Zentral' },
       { id: 'q-o-sommerfest', text: 'Sommerfest am Strandbad Plötzensee (mit Landesspitzenkandidat Werner Graf und Bezirksspitzenkandidatin Stefanie Remlinger)', group: 'Mobilisierung & Kommunikation – Zentral' },
       { id: 'q-o-halbzeit', text: 'Sommerliches Get Together (Halbzeit-Treffen in der Kreisgeschäftsstelle)', group: 'Mobilisierung & Kommunikation – Zentral' },
