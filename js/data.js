@@ -79,7 +79,7 @@ const SECTIONS = [
       { id: 'q-flyer-schriner', text: 'Flyer Mobilität Christopher Schriner' , subsection: 'Print' },
       { id: 'q-steckkarte', text: 'Steckkarte / Einleger Hitzeschutz' , subsection: 'Print' },
       { id: 'q-kp-gebel', text: 'Silke Gebel', group: 'Kopf-Plakate' , subsection: 'Print' },
-      { id: 'q-kp-omar', text: 'Katja Zimmermann', group: 'Kopf-Plakate' , subsection: 'Print' },
+      { id: 'q-kp-zimmermann', text: 'Katja Zimmermann', group: 'Kopf-Plakate' , subsection: 'Print' },
       { id: 'q-kp-omar', text: 'Jian Omar', group: 'Kopf-Plakate' , subsection: 'Print' },
       { id: 'q-kp-kurt', text: 'Taylan Kurt', group: 'Kopf-Plakate' , subsection: 'Print' },
       { id: 'q-kp-bendzko', text: 'Alexandra Bendzko', group: 'Kopf-Plakate' , subsection: 'Print' },
