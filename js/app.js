@@ -24,8 +24,7 @@ function allQuestions() {
 }
 
 function questionTitle(ref) {
-  const group = ref.q.group ? `<span class="q-group">${esc(ref.q.group)}</span>` : '';
-  return `${group}<span class="q-text">${esc(ref.q.text)}</span>`;
+  return `<span class="q-text">${esc(ref.q.text)}</span>`;
 }
 
 function countComments(qid) {
