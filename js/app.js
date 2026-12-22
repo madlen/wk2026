@@ -222,7 +222,7 @@ function renderRanking() {
   const count = state.ranking.size;
   const cards = RANKING_TOPICS.map((t) => {
     const active = state.ranking.has(t.id);
-    const disabled = !active && count >= 4;
+    const disabled = !active && count >= 2;
     return `<button type="button" class="rank-card${active ? ' active' : ''}${disabled ? ' disabled' : ''}" data-rank="${t.id}" aria-pressed="${active}" ${disabled ? 'disabled' : ''}>
       <span class="rank-check" aria-hidden="true">✓</span>
       <span class="rank-title">${esc(t.title)}</span>
@@ -230,8 +230,8 @@ function renderRanking() {
     </button>`;
   }).join('');
   return `<div class="section-head"><span class="bars" aria-hidden="true"></span><h2>Ranking</h2></div>
-    <p class="section-intro">Wähle bis zu <strong>4 Themenbereiche</strong> aus. Diese werden im Workshop im Rahmen der Break-Outs behandelt.</p>
-    <p class="rank-count"><strong>${count}</strong> von 4 Themen ausgewählt</p>
+    <p class="section-intro">Als Kreisvorstand werden wir im Anschluss einen Workshop organisieren, inklusive 2 interaktiven Break-Out Sessions. Ziel dieser beiden Sessions: gemeinsame neue Ideen für künftige Wahlkämpfe erarbeiten. Wähle aus den genannten Optionen bis zu zwei Favoriten aus.</p>
+    <p class="rank-count"><strong>${count}</strong> von 2 Themen ausgewählt</p>
     <div class="rank-grid">${cards}</div>
     <button type="button" class="btn" data-ranking-submit ${count === 0 ? 'disabled' : ''}>Auswahl bestätigen</button>`;
 }
@@ -349,7 +349,7 @@ document.addEventListener('click', (e) => {
   if (t.dataset.rank) {
     const id = t.dataset.rank;
     if (state.ranking.has(id)) state.ranking.delete(id);
-    else if (state.ranking.size < 4) state.ranking.add(id);
+    else if (state.ranking.size < 2) state.ranking.add(id);
     refreshRanking();
     return;
   }

@@ -15,11 +15,9 @@ const WAHLKREISE = [
 ];
 
 const RANKING_TOPICS = [
-  { id: 'top-aktionen', title: 'Wahlkampfaktionen', desc: 'Haustürwahlkampf, Stände, Nachbarschaftsfeste u. a.' },
-  { id: 'top-print', title: 'Wahlkampfformate – Print (Offline)', desc: 'Plakate, Flyer, Steckkarte, Kopf- und Themenplakate' },
-  { id: 'top-digital', title: 'Wahlkampfformate – Digital (Online)', desc: 'Social Media, Werbung in Pressemedien, Späti-Werbung' },
-  { id: 'top-merch', title: 'Merchandising', desc: 'Kampagnen-, generisches und Direktkandidat:innen-Material' },
-  { id: 'top-orga', title: 'Wahlkampforganisation', desc: 'Aktionstool, Budget, Mobilisierung & Kommunikation' }
+  { id: 'top-aktionen', title: 'Neue Zielgruppen erreichen', desc: 'Die Auswahl der Zielgruppe(n) erfolgt im Workshop.' },
+  { id: 'top-print', title: 'Formate im öffentlichen Raum', desc: 'Neue Aktionen und Formate zur Ergänzung des klassischen Stands.' },
+  { id: 'top-digital', title: 'to be done', desc: 'to be done' }
 ];
 
 const SECTIONS = [
