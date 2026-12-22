@@ -53,8 +53,8 @@ const SECTIONS = [
     title: 'Wahlkampfaktionen',
     intro: 'Wie bewertest Du die folgenden Wahlkampfaktionen auf einer Skala von 1–3?',
     questions: [
-      { id: 'q-haustuer-klassisch', text: 'Haustürwahlkampf - klassisch' }, subtext: '(Ziel: kurze Gespräche; Übergabe Flyer)',
-      { id: 'q-haustuer-wiss', text: 'den wissenschaftlich begleiteten Haustürwahlkampf' }, subtext: '(Ziel: tiefgreifendeGespräche; Feedback; Übergabe Flyer)',
+      { id: 'q-haustuer-klassisch', text: 'Haustürwahlkampf - klassisch', subtext: '(Ziel: kurze Gespräche; Übergabe Flyer)' },
+      { id: 'q-haustuer-wiss', text: 'den wissenschaftlich begleiteten Haustürwahlkampf', subtext: '(Ziel: tiefgreifende Gespräche; Feedback; Übergabe Flyer)' },
       { id: 'q-staende-flyer', text: 'Stände bzw. Flyer-Aktionen' },
       { id: 'q-flyer-spaziergaenge', text: 'Flyer-Spaziergänge' },
       { id: 'q-staende-schriner', text: 'Stände mit Stadtrat Christopher Schriner zum Thema Mobilität' },
