@@ -64,7 +64,7 @@ const SECTIONS = [
     imagePlaceholder: true,
     questions: [
       { id: 'q-flyer-remlinger', text: 'Flyer Bezirksbürgermeisterin Stefanie Remlinger' , subsection: 'Bezirkskampagne Stefanie Remlinger', images: ['assets/Flyer_Stefanie-1.png', 'assets/Flyer_Stefanie-2.png'] },
-      { id: 'q-tp-rem', text: 'Themenplakate Bezirksbürgermeisterin Stefanie Remlinger' , subsection: 'Bezirkskampagne Stefanie Remlinger', images: ['assets/Themenplakat_Stefanie_Chancen.png', 'assets/Themenplakat_Stefanie_Verkehr.png', 'assets/Themenplakat_Stefanie_zuHause.png'] },
+      { id: 'q-tp-rem', text: 'Kopf- und Themenplakate Bezirksbürgermeisterin Stefanie Remlinger' , subsection: 'Bezirkskampagne Stefanie Remlinger', images: ['assets/Kopfplakat_Stefanie.png', 'assets/Themenplakat_Stefanie_Chancen.png', 'assets/Themenplakat_Stefanie_Verkehr.png', 'assets/Themenplakat_Stefanie_zuHause.png'] },
       { id: 'q-grossflaechen', text: 'Großflächenplakate', subtext: '(U-Bahnstationen und Litfaßsäulen)', subsection: 'Bezirkskampagne Stefanie Remlinger', images: ['assets/Großfläche_Stefanie.png', 'assets/Litfaßsäule_Stefanie.jpg'] },
       { id: 'q-pressemedien', text: 'Werbung in Zeitungen' , subsection: 'Bezirkskampagne Stefanie Remlinger', images: ['assets/Anzeige-TAZ_print_Stefanie.png', 'assets/Anzeige-TAZ_digital_Stefanie.jpg'] },
       { id: 'q-spaeti', text: 'Späti-Werbung' , subsection: 'Bezirkskampagne Stefanie Remlinger', image: false },
