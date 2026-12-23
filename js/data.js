@@ -48,9 +48,10 @@ const SECTIONS = [
       { id: 'q-haustuer-wiss', text: 'Haustürwahlkampf - wissenschaftlich begleitet (Wahlkreis 7)', subtext: 'Ziel: tiefgreifende Gespräche; Feedback; Übergabe Flyer' },
       { id: 'q-staende-flyer', text: 'Stände' , subtext: 'bspw. mit Beach-Flag, Lastenrad, etc.' },
       { id: 'q-flyer-spaziergaenge', text: 'Flyer-Spaziergänge' },
-      { id: 'q-staende-schriner', text: 'Info-Stände mit Stadtrat Christopher Schriner' , subtext: 'Gezielter Austausch mit Anwohnenden und Initiativen zu Verkehrsberuhigungsmaßnahmen.' },
+      { id: 'q-staende-schriner', text: 'Info-Stände mit Stadtrat Christopher Schriner', subtext: 'Gezielter Austausch mit Anwohnenden und Initiativen zu Verkehrsberuhigungsmaßnahmen.' },
       { id: 'q-fahrrad', text: 'Aktion „Danke, dass ihr Fahrrad fahrt“', subtext: 'Organisiert von der AG Mobilität.' },
       { id: 'q-cleanups', text: 'Clean-Ups' },
+      { id: 'q-bier', text: 'Bier mit Banaszak', subtext: 'Abendveranstaltung im Tipperary Irish Pub.' },
       { id: 'q-kneipentouren', text: 'Kneipentouren' },
       { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste', subtext: 'Arkonaplatz, Martha-Ndumbe-Platz und Ottopark' }
     ],
