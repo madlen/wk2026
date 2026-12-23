@@ -141,6 +141,9 @@ function sectionBlock(sec) {
   sec.questions.forEach((q) => {
     if (q.subsection && q.subsection !== lastSub) {
       parts.push(`<h3 class="group-title subsection-title">${esc(q.subsection)}</h3>`);
+      if (sec.subsectionIntros && sec.subsectionIntros[q.subsection]) {
+        parts.push(`<p class="section-intro">${esc(sec.subsectionIntros[q.subsection])}</p>`);
+      }
       lastSub = q.subsection;
     } else if (!q.subsection) {
       lastSub = null;
