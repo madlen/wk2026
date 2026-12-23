@@ -106,6 +106,8 @@ function questionBlock(ref) {
   const count = countComments(q.id);
   const subtext = q.subtext
     ? `<p class="q-subtext">${esc(q.subtext)}</p>`
+    : q.subtextLink
+    ? `<p class="q-subtext"><a href="${esc(q.subtextLink)}" target="_blank" rel="noopener">${esc(q.subtextLink)}</a></p>`
     : '';
   return `<div class="question" id="${q.id}">
     ${img}

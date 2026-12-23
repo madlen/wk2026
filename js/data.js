@@ -26,7 +26,7 @@ const SECTIONS = [
     title: 'Wahlkampforganisation',
     intro: 'Wie bewertest Du die folgenden Aspekte der Wahlkampforganisation auf einer Skala von 1–3?',
     questions: [
-      { id: 'q-o-aktionstool', text: 'Aktionstool des Kreisvorstands', subtext: '<a href="https://aktionen.gruene-mitte.de/' target="_blank" rel="noopener">https://aktionen.gruene-mitte.de</a>, group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
+      { id: 'q-o-aktionstool', text: 'Aktionstool des Kreisvorstands', subtextLink: 'https://aktionen.gruene-mitte.de/', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-7tage', text: '„7 Tage, 7 Wahlkreise“ – Wahlkampftour des Kreisvorstands', subtext: 'Verschiedene Aktionen und Formate mit allen Direktkandidierenden', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-sommerfest', text: 'Sommerfest am Strandbad Plötzensee', subtext: 'mit Landesspitzenkandidat Werner Graf und Bezirksspitzenkandidatin Stefanie Remlinger', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-halbzeit', text: 'Sommerliches Get Together', subtext: 'Halbzeit-Treffen in der Kreisgeschäftsstelle', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
