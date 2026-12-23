@@ -35,6 +35,8 @@ const SECTIONS = [
       { id: 'q-o-newsletter', text: 'Wahlkampf-Newsletter', subtext: 'Wöchentliche Updates zu Aktionen und Veranstaltungen.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-info-kanal', text: 'Signal Gruppe: KV Info-Kanal', subtext: 'Regelmäßige Updates durch den Kreisvorstand.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-chat-kanal', text: 'Signal Gruppe: KV Chat-Kanal', subtext: 'Täglicher Austausch unter aktiven Wahlkämpfer:innen.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
+      { id: 'q-o-koordination-bvv', text: 'Koordination der künftigen Verordneten der Bezirksverordnetenversammlung', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
+      { id: 'q-o-koordination-ag', text: 'Koordination der Sprecher:innen der Arbeitsgemeinschaften und Stadtteilgruppen', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-d-name', text: 'Name', group: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende' },
       { id: 'q-o-d-plakatieren', text: '(Ab-) Plakatieren', subtext: 'Einzelne Kandidierende ergänzten ihre Plakate im Landesdesign mit Plakatmotiven in abweichenden Designs. Andere bestellten Plakate nach. Das Auf- und Abhängen dieser Plakate wurde dezentral durch die Kandidierenden organisiert.', group: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende' }
     ]
