@@ -309,7 +309,23 @@ function findComment(qid, cid) {
   return null;
 }
 
+function closeLightbox() {
+  document.getElementById('lightbox').classList.add('hidden');
+}
+
 document.addEventListener('click', (e) => {
+  if (e.target.classList && e.target.classList.contains('question-img')) {
+    const lb = document.getElementById('lightbox');
+    const img = lb.querySelector('img');
+    img.src = e.target.src;
+    img.alt = e.target.alt;
+    lb.classList.remove('hidden');
+    return;
+  }
+  if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+    closeLightbox();
+    return;
+  }
   const t = e.target.closest('[data-rate],[data-comments-toggle],[data-comment-open],[data-reply-toggle],[data-rank],[data-ranking-submit],[data-ranking-reset],[data-goto-question],[data-section-toggle],#main-nav a');
   if (!t) return;
 
@@ -380,6 +396,10 @@ document.addEventListener('click', (e) => {
       target.scrollIntoView({ behavior: 'smooth' });
     }
   }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
 });
 
 document.addEventListener('submit', (e) => {
