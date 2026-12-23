@@ -88,7 +88,6 @@ const SECTIONS = [
       { id: 'q-tp-rem-mobilitaet', text: 'Mobilität, die funktioniert', group: 'Themenplakate der Kampagne Stefanie Remlinger' , subsection: 'Print' },
       { id: 'q-tp-rem-kieze', text: 'Kieze, die ein zu Hause sind', group: 'Themenplakate der Kampagne Stefanie Remlinger' , subsection: 'Print' },
       { id: 'q-tp-rem-chancen', text: 'Ein Bezirk, der Chancen schafft', group: 'Themenplakate der Kampagne Stefanie Remlinger' , subsection: 'Print' },
-      { id: 'q-tp-dk-gebel', text: 'Silke Gebel', group: 'Themenplakate des/r Direktkandidat:in' , subsection: 'Print' },
       { id: 'q-tp-dk-kurt-omar', text: 'Jian Omar & Taylan Kurt', group: 'Themenplakate des/r Direktkandidat:in' , subsection: 'Print', images: ['assets/Themenplakat_Taylan-Jian_Miete.png', 'assets/Themenplakat_Taylan-Jian_Müll.png', 'assets/Themenplakat_Taylan-Jian_Tram.png', 'assets/Themenplakat_Taylan-Jian_Verkehr.png'] },
       { id: 'q-tp-dk-bendzko', text: 'Alexandra Bendzko', group: 'Themenplakate des/r Direktkandidat:in' , subsection: 'Print', images: ['assets/Themenplakat_Alexandra_Demokratie.png', 'assets/Themenplakat_Alexandra_Miete.png', 'assets/Themenplakat_Alexandra_Müll.png', 'assets/Themenplakat_Alexandra_Schulwege.png'] },
       { id: 'q-tp-dk-bozkurt', text: 'Tuba Bozkurt', group: 'Themenplakate des/r Direktkandidat:in' , subsection: 'Print' },
