@@ -71,6 +71,7 @@ const SECTIONS = [
       { id: 'q-pressemedien', text: 'Werbung in Zeitungen' , subsection: 'Bezirkskampagne Stefanie Remlinger', images: ['assets/Anzeige-TAZ_print_Stefanie.png', 'assets/Anzeige-TAZ_digital_Stefanie.jpg'] },
       { id: 'q-spaeti', text: 'Späti-Werbung' , subsection: 'Bezirkskampagne Stefanie Remlinger', image: false },
       { id: 'q-flyer-schriner', text: 'Flyer Mobilität Christopher Schriner' , subsection: 'Bezirkskampagne Stefanie Remlinger', images: ['assets/Flyer_Christopher-1.png', 'assets/Flyer_Christopher-2.png'] },
+      { id: 'q-social-media', text: 'Social Media', link: { label: 'Instagram ansehen', url: 'https://www.instagram.com/gruene.mitte/' } , subsection: 'Bezirkskampagne Stefanie Remlinger', image: false },
       { id: 'q-kp-gebel', text: 'Silke Gebel', group: 'Plakate des/r Direktkandidat:in' , subsection: 'Bezirkskampagne Stefanie Remlinger', image: 'assets/Kopfplakat_Silke.png' },
       { id: 'q-kp-zimmermann', text: 'Katja Zimmermann', group: 'Plakate des/r Direktkandidat:in' , subsection: 'Bezirkskampagne Stefanie Remlinger', image: 'assets/Kopfplakat_Katja.png' },
       { id: 'q-kp-omar', text: 'Jian Omar', group: 'Plakate des/r Direktkandidat:in' , subsection: 'Bezirkskampagne Stefanie Remlinger', image: 'assets/Kopfplakat_Jian.png' },
@@ -79,7 +80,6 @@ const SECTIONS = [
       { id: 'q-kp-bendzko', text: 'Alexandra Bendzko', group: 'Plakate des/r Direktkandidat:in' , subsection: 'Bezirkskampagne Stefanie Remlinger', images: ['assets/Kopfplakat_Alexandra.png', 'assets/Themenplakat_Alexandra_Demokratie.png', 'assets/Themenplakat_Alexandra_Miete.png', 'assets/Themenplakat_Alexandra_Müll.png', 'assets/Themenplakat_Alexandra_Schulwege.png'] },
       { id: 'q-kp-bozkurt', text: 'Tuba Bozkurt', group: 'Plakate des/r Direktkandidat:in' , subsection: 'Bezirkskampagne Stefanie Remlinger', image: 'assets/Kopfplakat_Tuba.png' },
       { id: 'q-kp-massalme', text: 'Tarek Massalme', group: 'Plakate des/r Direktkandidat:in' , subsection: 'Bezirkskampagne Stefanie Remlinger', images: ['assets/Kopfplakat_Tarek.png', 'assets/Themenplakat_Tarek_Bäume.png', 'assets/Themenplakat_Tarek_Müll.png', 'assets/Themenplakat_Tarek_Wohnen.png'] },
-      { id: 'q-social-media', text: 'Social Media', link: { label: 'Instagram ansehen', url: 'https://www.instagram.com/gruene.mitte/' } , subsection: 'Bezirkskampagne Stefanie Remlinger', image: false }
     ]
   },
   {
