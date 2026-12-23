@@ -46,6 +46,7 @@ const SECTIONS = [
     title: 'Wahlkampfaktionen',
     intro: 'Wie bewertest Du die folgenden Wahlkampfaktionen auf einer Skala von 1–3?',
     questions: [
+      { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste', subtext: 'Arkonaplatz, Martha-Ndumbe-Platz und Ottopark' },
       { id: 'q-haustuer-klassisch', text: 'Haustürwahlkampf - klassisch', subtext: 'Ziel: kurze Gespräche; Übergabe Flyer' },
       { id: 'q-haustuer-wiss', text: 'Haustürwahlkampf - wissenschaftlich begleitet (Wahlkreis 7)', subtext: 'Ziel: tiefgreifende Gespräche; Feedback; Übergabe Flyer' },
       { id: 'q-staende-flyer', text: 'Stände' , subtext: 'bspw. mit Beach-Flag, Lastenrad, etc.' },
@@ -54,8 +55,9 @@ const SECTIONS = [
       { id: 'q-fahrrad', text: 'Aktion „Danke, dass ihr Fahrrad fahrt“', subtext: 'Organisiert von der AG Mobilität.' },
       { id: 'q-cleanups', text: 'Clean-Ups' },
       { id: 'q-bier', text: 'Bier mit Banaszak', subtext: 'Abendveranstaltung im Tipperary Irish Pub.' },
+      { id: 'q-sternfahrt', text: 'Croissants. Gespräche. Sternfahrt', subtext: 'Frühstück mit Anwohnenden. Christopher und Tarek als Inputgeber. Anschließend Teilnahme an der Sternfahrt.' },
       { id: 'q-kneipentouren', text: 'Kneipentouren' },
-      { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste', subtext: 'Arkonaplatz, Martha-Ndumbe-Platz und Ottopark' }
+      { id: 'q-besuche', text: 'Vor Ort Termine', subtext: 'Der Kreisvorstand organisiert mit Christopher Schriner Besuche bei der Bundeswehr und am Nordhafen (Living & Office).' }
     ],
     otherActions: true
   },
@@ -71,7 +73,7 @@ const SECTIONS = [
       { id: 'q-pressemedien', text: 'Werbung in Zeitungen' , subsection: 'Bezirkskampagne Stefanie Remlinger', images: ['assets/Anzeige-TAZ_print_Stefanie.png', 'assets/Anzeige-TAZ_digital_Stefanie.jpg'] },
       { id: 'q-spaeti', text: 'Späti-Werbung' , subsection: 'Bezirkskampagne Stefanie Remlinger', image: false },
       { id: 'q-flyer-schriner', text: 'Flyer Mobilität Christopher Schriner' , subsection: 'Bezirkskampagne Stefanie Remlinger', images: ['assets/Flyer_Christopher-1.png', 'assets/Flyer_Christopher-2.png'] },
-      { id: 'q-social-media', text: 'Social Media', link: { label: 'Instagram ansehen', url: 'https://www.instagram.com/gruene.mitte/' } , subsection: 'Bezirkskampagne Stefanie Remlinger', image: false },
+      { id: 'q-social-media', text: 'Social Media', subtext: 'Ab Juni gab es regelmäßige Colabs mit Stefanie und Christopher sowie allen Direktkandidierenden. Neue Formate wurde getestet. Schaue auf Instagram für Details.' , link: { label: 'Instagram ansehen', url: 'https://www.instagram.com/gruene.mitte/' } , subsection: 'Bezirkskampagne Stefanie Remlinger', image: false },
       { id: 'q-kp-gebel', text: 'Silke Gebel', group: 'Plakate des/r Direktkandidat:in' , subsection: 'Bezirkskampagne Stefanie Remlinger', image: 'assets/Kopfplakat_Silke.png' },
       { id: 'q-kp-zimmermann', text: 'Katja Zimmermann', group: 'Plakate des/r Direktkandidat:in' , subsection: 'Bezirkskampagne Stefanie Remlinger', image: 'assets/Kopfplakat_Katja.png' },
       { id: 'q-kp-omar', text: 'Jian Omar', group: 'Plakate des/r Direktkandidat:in' , subsection: 'Bezirkskampagne Stefanie Remlinger', image: 'assets/Kopfplakat_Jian.png' },
