@@ -54,10 +54,10 @@ const SECTIONS = [
     intro: 'Wie bewertest Du die folgenden Wahlkampfaktionen auf einer Skala von 1–3?',
     questions: [
       { id: 'q-haustuer-klassisch', text: 'Haustürwahlkampf - klassisch', subtext: 'Ziel: kurze Gespräche; Übergabe Flyer' },
-      { id: 'q-haustuer-wiss', text: 'Haustürwahlkampf -  wissenschaftlich begleitet', subtext: 'Ziel: tiefgreifende Gespräche; Feedback; Übergabe Flyer' },
-      { id: 'q-staende-flyer', text: 'Stände' , subtext: 'bspw. mit Beach-Flag, Fahrrad, etc.' },
+      { id: 'q-haustuer-wiss', text: 'Haustürwahlkampf - wissenschaftlich begleitet', subtext: 'Ziel: tiefgreifende Gespräche; Feedback; Übergabe Flyer' },
+      { id: 'q-staende-flyer', text: 'Stände' , subtext: 'bspw. mit Beach-Flag, Lastenrad, etc.' },
       { id: 'q-flyer-spaziergaenge', text: 'Flyer-Spaziergänge' },
-      { id: 'q-staende-schriner', text: 'Stände mit Stadtrat Christopher Schriner zum Thema Mobilität' , subtext: 'Gemeinsam mit AG Mobilität oder Direktkandidierenden' },
+      { id: 'q-staende-schriner', text: 'Info-Stände mit Stadtrat Christopher Schriner' , subtext: 'Gezielter Austausch zu Verkehrsberuhigungsmaßnahmen' },
       { id: 'q-fahrrad', text: 'Aktion „Danke, dass ihr Fahrrad fahrt“', subtext: 'Organisiert von der AG Mobilität' },
       { id: 'q-cleanups', text: 'Clean-Ups' },
       { id: 'q-kneipentouren', text: 'Kneipentouren' },
