@@ -61,10 +61,7 @@ const SECTIONS = [
       { id: 'q-fahrrad', text: 'Aktion „Danke, dass ihr Fahrrad fahrt“', subtext: 'Organisiert von der AG Mobilität' },
       { id: 'q-cleanups', text: 'Clean-Ups' },
       { id: 'q-kneipentouren', text: 'Kneipentouren' },
-      { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste', subtext: 'Bewerte das Format im Allgemeinen' },
-      { id: 'q-ort-1', text: 'Arkonaplatz', subtext: 'Bewerte nur den Ort', group: 'Orte der Nachbarschaftsfeste' },
-      { id: 'q-martha-ndumbe', text: 'Martha-Ndumbe-Platz', subtext: 'Bewerte nur den Ort', group: 'Orte der Nachbarschaftsfeste' },
-      { id: 'q-ottopark', text: 'Ottopark', subtext: 'Bewerte nur den Ort', group: 'Orte der Nachbarschaftsfeste' }
+      { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste', subtext: 'Arkonaplatz, Martha-Ndumbe-Platz, Ottopark' }
     ],
     otherActions: true
   },
