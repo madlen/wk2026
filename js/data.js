@@ -53,18 +53,18 @@ const SECTIONS = [
     title: 'Wahlkampfaktionen',
     intro: 'Wie bewertest Du die folgenden Wahlkampfaktionen auf einer Skala von 1–3?',
     questions: [
-      { id: 'q-haustuer-klassisch', text: 'Haustürwahlkampf - klassisch', subtext: '(Ziel: kurze Gespräche; Übergabe Flyer)' },
-      { id: 'q-haustuer-wiss', text: 'den wissenschaftlich begleiteten Haustürwahlkampf', subtext: '(Ziel: tiefgreifende Gespräche; Feedback; Übergabe Flyer)' },
-      { id: 'q-staende-flyer', text: 'Stände bzw. Flyer-Aktionen' },
+      { id: 'q-haustuer-klassisch', text: 'Haustürwahlkampf - klassisch', subtext: 'Ziel: kurze Gespräche; Übergabe Flyer' },
+      { id: 'q-haustuer-wiss', text: 'Haustürwahlkampf -  wissenschaftlich begleitet', subtext: 'Ziel: tiefgreifende Gespräche; Feedback; Übergabe Flyer' },
+      { id: 'q-staende-flyer', text: 'Stände' , subtext: 'bspw. mit Beach-Flag, Fahrrad, etc.' },
       { id: 'q-flyer-spaziergaenge', text: 'Flyer-Spaziergänge' },
-      { id: 'q-staende-schriner', text: 'Stände mit Stadtrat Christopher Schriner zum Thema Mobilität' },
-      { id: 'q-fahrrad', text: 'Aktion „Danke, dass ihr Fahrrad fahrt“' },
+      { id: 'q-staende-schriner', text: 'Stände mit Stadtrat Christopher Schriner zum Thema Mobilität' , subtext: 'Gemeinsam mit AG Mobilität oder Direktkandidierenden' },
+      { id: 'q-fahrrad', text: 'Aktion „Danke, dass ihr Fahrrad fahrt“', subtext: 'Organisiert von der AG Mobilität' },
       { id: 'q-cleanups', text: 'Clean-Ups' },
       { id: 'q-kneipentouren', text: 'Kneipentouren' },
-      { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste' },
-      { id: 'q-ort-1', text: 'Arkonaplatz', group: 'Orte der Nachbarschaftsfeste' },
-      { id: 'q-martha-ndumbe', text: 'Martha-Ndumbe-Platz', group: 'Orte der Nachbarschaftsfeste' },
-      { id: 'q-ottopark', text: 'Ottopark', group: 'Orte der Nachbarschaftsfeste' }
+      { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste', subtext: 'Bewerte das Format im Allgemeinen' },
+      { id: 'q-ort-1', text: 'Arkonaplatz', subtext: 'Bewerte nur den Ort', group: 'Orte der Nachbarschaftsfeste' },
+      { id: 'q-martha-ndumbe', text: 'Martha-Ndumbe-Platz', subtext: 'Bewerte nur den Ort', group: 'Orte der Nachbarschaftsfeste' },
+      { id: 'q-ottopark', text: 'Ottopark', subtext: 'Bewerte nur den Ort', group: 'Orte der Nachbarschaftsfeste' }
     ],
     otherActions: true
   },
