@@ -126,8 +126,6 @@ function questionBlock(ref) {
   </div>`;
   }
   const count = countComments(key);
-  const imageCount = (q.image ? 1 : 0) + (q.images ? q.images.length : 0);
-  const stacked = imageCount >= 3;
   return `<div class="question" id="${q.id}">
     <div class="question-head">
       <h4 class="question-title">${questionTitle(ref)}</h4>
@@ -135,7 +133,7 @@ function questionBlock(ref) {
       ${link}
       ${freetext}
     </div>
-    <div class="question-body${stacked ? ' question-body-stacked' : ''}">
+    <div class="question-body">
       <div class="question-media">${img}</div>
       <div class="question-rate">
         ${ratingButtons(key)}

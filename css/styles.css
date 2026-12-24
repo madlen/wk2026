@@ -215,10 +215,8 @@ main { padding: 1.75rem 1.25rem 3rem; }
 }
 .question-head { margin: 0 0 .8rem; }
 .question-body { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
-.question-body-stacked { display: block; }
-.question-body-stacked .question-media { margin: 0 0 .8rem; }
-.question-media { flex: 1 1 130px; min-width: 0; }
-.question-rate { flex: 2 1 440px; min-width: 440px; }
+.question-media { flex: 0 1 auto; max-width: 100%; }
+.question-rate { flex: 1 1 440px; min-width: 440px; }
 .img-placeholder {
   flex: none;
   width: 120px;
