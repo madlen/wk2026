@@ -134,7 +134,7 @@ function questionBlock(ref) {
       ${freetext}
     </div>
     <div class="question-body">
-      <div class="question-media">${img}</div>
+      ${img ? `<div class="question-media">${img}</div>` : ''}
       <div class="question-rate">
         ${ratingButtons(key)}
         <div class="comment-toggle-row">
