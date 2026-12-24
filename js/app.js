@@ -9,6 +9,7 @@ const state = {
   ranking: new Set(),
   rankingDone: false,
   commentFilter: 'alle',
+  dezentralWho: '',
   expanded: new Set(),
   demoNoteShown: false
 };
@@ -21,6 +22,10 @@ function allQuestions() {
   const out = [];
   SECTIONS.forEach((sec) => sec.questions.forEach((q) => out.push({ section: sec, q })));
   return out;
+}
+
+function qKey(q) {
+  return q.perWahlkreis ? q.id + ' :: ' + state.dezentralWho : q.id;
 }
 
 function questionTitle(ref) {
@@ -89,6 +94,7 @@ function commentForm(qid) {
 
 function questionBlock(ref) {
   const { q, section } = ref;
+  const key = qKey(q);
   const imgHtml = (src) => `<img class="question-img" src="${esc(src)}" alt="Plakat: ${esc(q.text)}">`;
   const img = q.image
     ? imgHtml(q.image)
@@ -103,12 +109,24 @@ function questionBlock(ref) {
   const freetext = q.freetextLabel
     ? `<input type="text" class="freetext" placeholder="${esc(q.freetextLabel)}" aria-label="${esc(q.freetextLabel)}">`
     : '';
-  const count = countComments(q.id);
   const subtext = q.subtext
     ? `<p class="q-subtext">${esc(q.subtext)}</p>`
     : q.subtextLink
     ? `<p class="q-subtext"><a href="${esc(q.subtextLink)}" target="_blank" rel="noopener">${esc(q.subtextLink)}</a></p>`
     : '';
+  if (q.perWahlkreis && !state.dezentralWho) {
+    return `<div class="question" id="${q.id}">
+    ${img}
+    <div class="question-main">
+      <h4 class="question-title">${questionTitle(ref)}</h4>
+      ${subtext}
+      ${link}
+      ${freetext}
+      <p class="comments-empty">Bitte wähl zuerst aus, für welche:n Direktkandidat:in Du bewerten und kommentieren möchtest.</p>
+    </div>
+  </div>`;
+  }
+  const count = countComments(key);
   return `<div class="question" id="${q.id}">
     ${img}
     <div class="question-main">
@@ -116,27 +134,28 @@ function questionBlock(ref) {
       ${subtext}
       ${link}
       ${freetext}
-      ${ratingButtons(q.id)}
+      ${ratingButtons(key)}
       <div class="comment-toggle-row">
-        <button type="button" class="link-btn" data-comments-toggle="${q.id}">${count ? `💬 Kommentare (${count})` : '💬 Kommentieren'}</button>
+        <button type="button" class="link-btn" data-comments-toggle="${key}">${count ? `💬 Kommentare (${count})` : '💬 Kommentieren'}</button>
       </div>
-      <div class="comments-area hidden" id="comments-${q.id}">
-        <div class="comments-list" data-list="${q.id}">${commentThread(q.id)}</div>
-        ${count ? `<div class="comment-open-row"><button type="button" class="link-btn" data-comment-open="${q.id}">Kommentieren</button></div>` : ''}
-        ${commentForm(q.id)}
+      <div class="comments-area hidden" id="comments-${key}">
+        <div class="comments-list" data-list="${key}">${commentThread(key)}</div>
+        ${count ? `<div class="comment-open-row"><button type="button" class="link-btn" data-comment-open="${key}">Kommentieren</button></div>` : ''}
+        ${commentForm(key)}
       </div>
     </div>
   </div>`;
 }
 
 function sectionCounter(sec) {
-  const rated = sec.questions.filter((q) => state.ratings[q.id]).length;
+  const rated = sec.questions.filter((q) => state.ratings[qKey(q)]).length;
   return `(${rated}/${sec.questions.length})`;
 }
 
 function sectionBlock(sec) {
   let lastGroup = null;
   let lastSub = null;
+  let selectorShown = false;
   const parts = [];
   sec.questions.forEach((q) => {
     if (q.subsection && q.subsection !== lastSub) {
@@ -153,6 +172,15 @@ function sectionBlock(sec) {
       lastGroup = q.group;
     } else if (!q.group) {
       lastGroup = null;
+    }
+    if (sec.wahlkreisSelectorGroup && q.group === sec.wahlkreisSelectorGroup && !selectorShown) {
+      selectorShown = true;
+      parts.push(`<div class="wahlkreis-select-wrap"><label class="filter-label" for="wahlkreis-select">Für welche:n Direktkandidat:in möchtest Du bewerten und kommentieren?
+        <select id="wahlkreis-select" data-wahlkreis-select>
+          <option value=""${state.dezentralWho ? '' : ' selected'}>Bitte auswählen</option>
+          ${WAHLKREISE.map((w) => `<option value="${esc(w)}"${state.dezentralWho === w ? ' selected' : ''}>${esc(w)}</option>`).join('')}
+        </select>
+      </label></div>`);
     }
     parts.push(questionBlock({ q, section: sec }));
   });
@@ -197,7 +225,16 @@ function otherActionsBlock() {
 function renderOverview() {
   const rows = [];
   allQuestions().forEach((ref) => {
-    (state.comments[ref.q.id] || []).forEach((c) => rows.push({ ref, c }));
+    if (ref.q.perWahlkreis) {
+      Object.keys(state.comments)
+        .filter((k) => k.startsWith(ref.q.id + ' :: '))
+        .forEach((k) => {
+          const who = k.slice(ref.q.id.length + 4);
+          (state.comments[k] || []).forEach((c) => rows.push({ ref, c, key: k, who }));
+        });
+    } else {
+      (state.comments[ref.q.id] || []).forEach((c) => rows.push({ ref, c, key: ref.q.id }));
+    }
   });
   const filtered = state.commentFilter === 'alle'
     ? rows
@@ -207,8 +244,8 @@ function renderOverview() {
     .join('');
   const list = filtered.length
     ? filtered.map((r) => `<div class="overview-item">
-        <header><span class="q-group">${esc(r.ref.section.title)}</span><span class="q-text">${esc(r.ref.q.text)}</span></header>
-        ${commentCard(r.ref.q.id, r.c, 0)}
+        <header><span class="q-group">${esc(r.ref.section.title)}</span><span class="q-text">${esc(r.ref.q.text)}</span>${r.who ? `<span class="q-who">${esc(r.who)}</span>` : ''}</header>
+        ${commentCard(r.key, r.c, 0)}
       </div>`).join('')
     : '<p class="comments-empty">Keine veröffentlichten Kommentare in diesem Themenbereich.</p>';
   return `<div class="section-head"><span class="bars" aria-hidden="true"></span><h2>Übersicht der veröffentlichten Kommentare</h2></div>
@@ -279,15 +316,16 @@ function setView(view) {
   window.scrollTo({ top: 0 });
 }
 
-function refreshQuestion(qid) {
-  const ref = allQuestions().find((r) => r.q.id === qid);
-  const el = document.querySelector('.question#' + CSS.escape(qid));
+function refreshQuestion(key) {
+  const baseId = key.split(' :: ')[0];
+  const ref = allQuestions().find((r) => r.q.id === baseId);
+  const el = document.querySelector('.question#' + CSS.escape(baseId));
   if (!ref || !el) return;
   const area = el.querySelector('.comments-area');
   const wasOpen = area ? !area.classList.contains('hidden') : false;
   el.outerHTML = questionBlock(ref);
   if (wasOpen) {
-    const freshArea = document.querySelector('.question#' + CSS.escape(qid) + ' .comments-area');
+    const freshArea = document.querySelector('.question#' + CSS.escape(baseId) + ' .comments-area');
     if (freshArea) freshArea.classList.remove('hidden');
   }
 }
@@ -296,8 +334,9 @@ function refreshRanking() {
   document.getElementById('view-ranking').innerHTML = renderRanking();
 }
 
-function updateSectionCounter(qid) {
-  const sec = SECTIONS.find((s) => s.questions.some((q) => q.id === qid));
+function updateSectionCounter(key) {
+  const baseId = key.split(' :: ')[0];
+  const sec = SECTIONS.find((s) => s.questions.some((q) => q.id === baseId));
   if (!sec) return;
   const el = document.querySelector('[data-section-count="' + sec.id + '"]');
   if (el) el.textContent = sectionCounter(sec);
@@ -449,6 +488,14 @@ document.addEventListener('submit', (e) => {
 });
 
 document.addEventListener('change', (e) => {
+  if (e.target.matches('[data-wahlkreis-select]')) {
+    state.dezentralWho = e.target.value;
+    const view = document.getElementById('view-bewertung');
+    const y = window.scrollY;
+    view.innerHTML = renderBewertung();
+    window.scrollTo(0, y);
+    return;
+  }
   if (e.target.id === 'comment-filter') {
     state.commentFilter = e.target.value;
     document.getElementById('view-kommentare').innerHTML = renderOverview();

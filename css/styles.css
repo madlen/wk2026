@@ -423,11 +423,13 @@ main { padding: 1.75rem 1.25rem 3rem; }
 /* ---------- Übersichtsseite ---------- */
 
 .filter-label { display: block; font-weight: 700; margin-bottom: 1rem; font-size: .9rem; }
-#comment-filter, .other-actions select {
+#comment-filter, .other-actions select, #wahlkreis-select {
   display: block;
   margin-top: .3rem;
   max-width: 340px;
 }
+.wahlkreis-select-wrap { margin: 0 0 1.6rem; }
+.q-who { display: block; font-size: .85rem; font-weight: 700; color: var(--klee); }
 .overview-list { display: grid; gap: .8rem; }
 .overview-item .q-text { font-weight: 700; }
 

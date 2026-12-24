@@ -37,9 +37,11 @@ const SECTIONS = [
       { id: 'q-o-chat-kanal', text: 'Signal Gruppe: KV Chat-Kanal', subtext: 'Täglicher Austausch unter aktiven Wahlkämpfer:innen.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-koordination-bvv', text: 'Koordination der künftigen Verordneten der Bezirksverordnetenversammlung', subtext: 'Auftaktveranstaltung, gemeinsamer Kommunikationskanal, etc.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-koordination-ag', text: 'Koordination der Sprecher:innen der Arbeitsgemeinschaften und Stadtteilgruppen', subtext: 'Auftaktveranstaltung, gemeinsamer Kommunikationskanal, etc.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
-      { id: 'q-o-d-signal', text: 'Signal Gruppe', subtext: '???', group: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende' },
-      { id: 'q-o-d-plakatieren', text: '(Ab-) Plakatieren dezentral', subtext: 'Einzelne Kandidierende ergänzten ihre Plakate im Landesdesign mit Plakatmotiven in abweichenden Designs. Andere bestellten Plakate nach. Das Auf- und Abhängen dieser Plakate wurde dezentral durch die Kandidierenden organisiert.', group: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende' }
-    ]
+      { id: 'q-o-d-signal', text: 'Signal Gruppe', subtext: '???', perWahlkreis: true, group: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende' },
+      { id: 'q-o-d-plakatieren', text: '(Ab-) Plakatieren dezentral', subtext: 'Einzelne Kandidierende ergänzten ihre Plakate im Landesdesign mit Plakatmotiven in abweichenden Designs. Andere bestellten Plakate nach. Das Auf- und Abhängen dieser Plakate wurde dezentral durch die Kandidierenden organisiert.', perWahlkreis: true, group: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende' }
+    ],
+    wahlkreisSelectorGroup: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende',
+    otherActions: true
   },
   {
     id: 'aktionen',
