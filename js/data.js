@@ -88,7 +88,7 @@ const SECTIONS = [
       { id: 'q-kp-bendzko', text: 'Alexandra Bendzko', subsection: 'Kampagnen der Direktkandidierenden', images: ['assets/Kopfplakat_Alexandra.png', 'assets/Großfläche_Alexandra.png', 'assets/Themenplakat_Alexandra_Demokratie.png', 'assets/Themenplakat_Alexandra_Miete.png', 'assets/Themenplakat_Alexandra_Müll.png', 'assets/Themenplakat_Alexandra_Schulwege.png'] },
       { id: 'q-kp-bozkurt', text: 'Tuba Bozkurt', subsection: 'Kampagnen der Direktkandidierenden', images: ['assets/Kopfplakat_Tuba.png', 'assets/Großfläche_Tuba1.png', 'assets/Großfläche_Tuba2.png', 'assets/Großfläche_Tuba3.png', 'assets/Großfläche_Tuba4.png', 'assets/Litfaßsäule_Tuba.png'] },
       { id: 'q-gf-tuba-alexandra', text: 'Alexandra Bendzko & Tuba Bozkurt', subsection: 'Kampagnen der Direktkandidierenden', image: 'assets/Großfläche_Tuba-Alexandra.png' },
-      { id: 'q-kp-massalme', text: 'Tarek Massalme', subsection: 'Kampagnen der Direktkandidierenden', images: ['assets/Kopfplakat_Tarek.png', 'assets/Themenplakat_Tarek_Bäume.png', 'assets/Themenplakat_Tarek_Müll.png', 'assets/Themenplakat_Tarek_Wohnen.png'] },
+      { id: 'q-kp-massalme', text: 'Tarek Massalme', subsection: 'Kampagnen der Direktkandidierenden', images: ['assets/Kopfplakat_Tarek.png', 'assets/Großfläche_Tarek.png', 'assets/Themenplakat_Tarek_Bäume.png', 'assets/Themenplakat_Tarek_Müll.png', 'assets/Themenplakat_Tarek_Wohnen.png'] },
     ]
   },
 ];
