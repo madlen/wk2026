@@ -116,8 +116,7 @@ function questionBlock(ref) {
     : '';
   if (q.perWahlkreis && !state.dezentralWho) {
     return `<div class="question" id="${q.id}">
-    ${img}
-    <div class="question-main">
+    <div class="question-head">
       <h4 class="question-title">${questionTitle(ref)}</h4>
       ${subtext}
       ${link}
@@ -127,21 +126,27 @@ function questionBlock(ref) {
   </div>`;
   }
   const count = countComments(key);
+  const imageCount = (q.image ? 1 : 0) + (q.images ? q.images.length : 0);
+  const stacked = imageCount >= 3;
   return `<div class="question" id="${q.id}">
-    ${img}
-    <div class="question-main">
+    <div class="question-head">
       <h4 class="question-title">${questionTitle(ref)}</h4>
       ${subtext}
       ${link}
       ${freetext}
-      ${ratingButtons(key)}
-      <div class="comment-toggle-row">
-        <button type="button" class="link-btn" data-comments-toggle="${key}">${count ? `💬 Kommentare (${count})` : '💬 Kommentieren'}</button>
-      </div>
-      <div class="comments-area hidden" id="comments-${key}">
-        <div class="comments-list" data-list="${key}">${commentThread(key)}</div>
-        ${count ? `<div class="comment-open-row"><button type="button" class="link-btn" data-comment-open="${key}">Kommentieren</button></div>` : ''}
-        ${commentForm(key)}
+    </div>
+    <div class="question-body${stacked ? ' question-body-stacked' : ''}">
+      <div class="question-media">${img}</div>
+      <div class="question-rate">
+        ${ratingButtons(key)}
+        <div class="comment-toggle-row">
+          <button type="button" class="link-btn" data-comments-toggle="${key}">${count ? `💬 Kommentare (${count})` : '💬 Kommentieren'}</button>
+        </div>
+        <div class="comments-area hidden" id="comments-${key}">
+          <div class="comments-list" data-list="${key}">${commentThread(key)}</div>
+          ${count ? `<div class="comment-open-row"><button type="button" class="link-btn" data-comment-open="${key}">Kommentieren</button></div>` : ''}
+          ${commentForm(key)}
+        </div>
       </div>
     </div>
   </div>`;
