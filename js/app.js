@@ -99,7 +99,7 @@ function questionBlock(ref) {
   const img = q.image
     ? imgHtml(q.image)
     : q.images && q.images.length
-    ? `<div class="question-imgs">${q.images.map(imgHtml).join('')}</div>`
+    ? `<div class="question-imgs">${q.images.map(imgHtml).join('')}${q.imagePlaceholder ? `<div class="img-placeholder" aria-hidden="true"><span>Platzhalter</span>Bild des Formats einfügen</div>` : ''}</div>`
     : section.imagePlaceholder && q.image !== false
     ? `<div class="img-placeholder" aria-hidden="true"><span>Platzhalter</span>Bild des Formats einfügen</div>`
     : '';

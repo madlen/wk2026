@@ -40,13 +40,12 @@ const SECTIONS = [
       { id: 'q-o-d-signal', text: 'Signal Gruppe', subtext: '???', perWahlkreis: true, group: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende' },
       { id: 'q-o-d-plakatieren', text: '(Ab-) Plakatieren dezentral', subtext: 'Einzelne Kandidierende ergänzten ihre Plakate im Landesdesign mit Plakatmotiven in abweichenden Designs. Andere bestellten Plakate nach. Das Auf- und Abhängen dieser Plakate wurde dezentral durch die Kandidierenden organisiert.', perWahlkreis: true, group: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende' }
     ],
-    wahlkreisSelectorGroup: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende',
-    otherActions: true
+    wahlkreisSelectorGroup: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende'
   },
   {
     id: 'aktionen',
-    title: 'Wahlkampfaktionen',
-    intro: 'Wie bewertest Du die folgenden Wahlkampfaktionen auf einer Skala von 1–3?',
+    title: 'Aktionen und Veranstaltungen',
+    intro: 'Wie bewertest Du die folgenden Aktionen und Veranstaltungen auf einer Skala von 1–3?',
     questions: [
       { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste', subtext: 'Zentrales Thema der Bezirkskampagne war "Nachbarschaft". Auf Wunsch der Bezirksbürgermeisterin organisierte der Kreisvorstand an den Wahlkreisgrenzen Arkonaplatz, Martha-Ndumbe-Platz und Ottopark drei Nachbarschaftsfeste.' },
       { id: 'q-haustuer-klassisch', text: 'Haustürwahlkampf - klassisch', subtext: 'Ziel: kurze Gespräche; Übergabe Flyer' },
@@ -65,8 +64,8 @@ const SECTIONS = [
   },
   {
     id: 'formate',
-    title: 'Wahlkampfformate',
-    intro: 'Wie bewertest Du die folgenden Wahlkampfformate auf einer Skala von 1–3?',
+    title: 'Drucksachen und Online-Formate',
+    intro: 'Wie bewertest Du die folgenden Drucksachen und Online-Formate auf einer Skala von 1–3?',
     imagePlaceholder: true,
     subsectionIntros: {
       'Bezirkskampagne': 'Auf Wunsch unserer Bezirksbürgermeisterin wurde die Bezirkskampagne individuell auf sie zugeschnitten. Die von ihr eingebrachten Schwerpunkte Nachbarschaft, Zusammenhalt und Chancengerechtigkeit bildeten die Grundlage für die Konzeption der Bezirkskampagne, die eng mit ihr abgestimmt wurde. Ergänzend wurde für Aktionen mit unserem Stadtrat Christopher Schriner ein passender Flyer im Kampagnenstil erstellt.'
@@ -79,6 +78,7 @@ const SECTIONS = [
       { id: 'q-spaeti', text: 'Späti-Werbung' , subsection: 'Bezirkskampagne', image: false },
       { id: 'q-flyer-schriner', text: 'Flyer Mobilität Christopher' , subsection: 'Bezirkskampagne', images: ['assets/Flyer_Christopher-1.png', 'assets/Flyer_Christopher-2.png'] },
       { id: 'q-social-media', text: 'Social Media', subtext: 'Ab Juni gab es regelmäßige Colabs mit Stefanie und Christopher sowie allen Direktkandidierenden. Neue Formate wurde getestet. Schaue auf Instagram für Details.' , link: { label: 'Instagram ansehen', url: 'https://www.instagram.com/gruene.mitte/' } , subsection: 'Bezirkskampagne', image: false },
+      { id: 'q-bk-merch', text: 'Merchandising', subsection: 'Bezirkskampagne', images: ['assets/Merch_Caps.jpg', 'assets/Merch_Stifte.png', 'assets/Merch_Buttons.png', 'assets/Merch_Papierflugzeuge.jpg'], imagePlaceholder: true },
       { id: 'q-kp-gebel', text: 'Silke Gebel', subsection: 'Kampagnen der Direktkandidierenden', image: 'assets/Kopfplakat_Silke.png' },
       { id: 'q-kp-zimmermann', text: 'Katja Zimmermann', subsection: 'Kampagnen der Direktkandidierenden', image: 'assets/Kopfplakat_Katja.png' },
       { id: 'q-kp-omar', text: 'Jian Omar', subsection: 'Kampagnen der Direktkandidierenden', image: 'assets/Kopfplakat_Jian.png' },
@@ -87,25 +87,6 @@ const SECTIONS = [
       { id: 'q-kp-bendzko', text: 'Alexandra Bendzko', subsection: 'Kampagnen der Direktkandidierenden', images: ['assets/Kopfplakat_Alexandra.png', 'assets/Themenplakat_Alexandra_Demokratie.png', 'assets/Themenplakat_Alexandra_Miete.png', 'assets/Themenplakat_Alexandra_Müll.png', 'assets/Themenplakat_Alexandra_Schulwege.png'] },
       { id: 'q-kp-bozkurt', text: 'Tuba Bozkurt', subsection: 'Kampagnen der Direktkandidierenden', image: 'assets/Kopfplakat_Tuba.png' },
       { id: 'q-kp-massalme', text: 'Tarek Massalme', subsection: 'Kampagnen der Direktkandidierenden', images: ['assets/Kopfplakat_Tarek.png', 'assets/Themenplakat_Tarek_Bäume.png', 'assets/Themenplakat_Tarek_Müll.png', 'assets/Themenplakat_Tarek_Wohnen.png'] },
-    ]
-  },
-  {
-    id: 'merch',
-    title: 'Merchandising',
-    intro: 'Wie bewertest Du die folgenden Merchandising-Artikel auf einer Skala von 1–3?',
-    questions: [
-      { id: 'q-m-stifte', text: 'Stifte', group: 'Bezirkskampagne', image: 'assets/Merch_Stifte.png' },
-      { id: 'q-m-caps', text: 'Caps', group: 'Bezirkskampagne', image: 'assets/Merch_Caps.jpg' },
-      { id: 'q-m-buttons', text: 'Button / Anstecker', group: 'Bezirkskampagne', image: 'assets/Merch_Buttons.png' },
-      { id: 'q-m-flugzeuge', text: 'Papierflugzeuge', subtext: '(für die Nachbarschaftsfeste)', group: 'Bezirkskampagne', image: 'assets/Merch_Papierflugzeuge.jpg' },
-      { id: 'q-m-seifenblasen', text: 'Seifenblasen', subtext: '(für die Nachbarschaftsfeste)', group: 'Bezirkskampagne' },
-      { id: 'q-m-windraeder', text: 'Windräder', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
-      { id: 'q-m-sattelschoner', text: 'Sattelschoner', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
-      { id: 'q-m-flaschenoeffner', text: 'Flaschenöffner', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
-      { id: 'q-m-gummitierchen', text: 'Gummitierchen', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
-      { id: 'q-m-faecher', text: 'Fächer', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
-      { id: 'q-m-kresse', text: 'Samentütchen (Kresse / Sonnenblumen)', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
-      { id: 'q-m-direkt', text: 'Merchandising der Direktkandidat:innen', subtext: 'Dir ist ein Werbeartikel besonders in Erinnerung geblieben? Dann lass es uns wissen.', group: 'Direktkandidat:in', freetextLabel: 'Welches Material / welche Aktion meinst Du?' }
     ]
   },
 ];
@@ -123,12 +104,6 @@ const DEMO_COMMENTS = [
     qid: 'q-grossflaechen',
     name: 'Jonas Demo',
     text: 'Die Großflächen in den U-Bahnstationen waren sehr präsent. Bei den Litfaßsäulen hätte ich mir mehr Standorte im Wedding gewünscht.',
-    replies: []
-  },
-  {
-    qid: 'q-m-kresse',
-    name: 'Clara Test',
-    text: 'Die Kressesamen waren auf den Festen ein voller Erfolg – viele Gespräche dadurch entstanden.',
     replies: []
   }
 ];
