@@ -68,7 +68,7 @@ const SECTIONS = [
     intro: 'Wie bewertest Du die folgenden Drucksachen und Online-Formate auf einer Skala von 1–3?',
     imagePlaceholder: true,
     subsectionIntros: {
-      'Bezirkskampagne': 'Auf Wunsch unserer Bezirksbürgermeisterin wurde die Bezirkskampagne individuell auf sie zugeschnitten. Die von ihr eingebrachten Schwerpunkte Nachbarschaft, Zusammenhalt und Chancengerechtigkeit bildeten die Grundlage für die Konzeption der Bezirkskampagne, die eng mit ihr abgestimmt wurde. Ergänzend wurde für Aktionen mit unserem Stadtrat Christopher Schriner ein passender Flyer im Kampagnenstil erstellt.'
+      'Bezirkskampagne': 'Auf Wunsch unserer Bezirksbürgermeisterin wurde die Bezirkskampagne individuell auf sie zugeschnitten. Die von ihr eingebrachten Schwerpunkte Nachbarschaft, Zusammenhalt und Chancengerechtigkeit bildeten die Grundlage für die Konzeption der Bezirkskampagne, die eng mit ihr abgestimmt wurde.'
     },
     questions: [
       { id: 'q-flyer-remlinger', text: 'Flyer' , subsection: 'Bezirkskampagne', images: ['assets/Flyer_Stefanie-1.png', 'assets/Flyer_Stefanie-2.png'] },
@@ -76,9 +76,9 @@ const SECTIONS = [
       { id: 'q-grossflaechen', text: 'Großflächenplakate', subtext: '(U-Bahnstationen und Litfaßsäulen)', subsection: 'Bezirkskampagne', images: ['assets/Großfläche_Stefanie.png', 'assets/Litfaßsäule_Stefanie.jpg'] },
       { id: 'q-pressemedien', text: 'Werbung in Zeitungen' , subsection: 'Bezirkskampagne', images: ['assets/Anzeige-TAZ_print_Stefanie.png', 'assets/Anzeige-TAZ_digital_Stefanie.jpg'] },
       { id: 'q-spaeti', text: 'Späti-Werbung' , subsection: 'Bezirkskampagne', image: false },
-      { id: 'q-flyer-schriner', text: 'Flyer Mobilität Christopher' , subsection: 'Bezirkskampagne', images: ['assets/Flyer_Christopher-1.png', 'assets/Flyer_Christopher-2.png'] },
-      { id: 'q-social-media', text: 'Social Media', subtext: 'Ab Juni gab es regelmäßige Colabs mit Stefanie und Christopher sowie allen Direktkandidierenden. Neue Formate wurde getestet. Schaue auf Instagram für Details.' , link: { label: 'Instagram ansehen', url: 'https://www.instagram.com/gruene.mitte/' } , subsection: 'Bezirkskampagne', image: false },
       { id: 'q-bk-merch', text: 'Merchandising', subsection: 'Bezirkskampagne', images: ['assets/Merch_Caps.jpg', 'assets/Merch_Stifte.png', 'assets/Merch_Buttons.png', 'assets/Merch_Papierflugzeuge.jpg'], imagePlaceholder: true },
+      { id: 'q-flyer-schriner', text: 'Flyer Mobilität Christopher', subtext: 'Ergänzend hat der Kreisvorstand für Aktionen mit unserem Stadtrat Christopher Schriner einen passenden Flyer im Kampagnenstil erstellt.', subsection: 'Bezirkskampagne', images: ['assets/Flyer_Christopher-1.png', 'assets/Flyer_Christopher-2.png'] },
+      { id: 'q-social-media', text: 'Social Media', subtext: 'Ab Juni gab es regelmäßige Colabs mit Stefanie und Christopher sowie allen Direktkandidierenden. Neue Formate wurde getestet. Schaue auf Instagram für Details.' , link: { label: 'Instagram ansehen', url: 'https://www.instagram.com/gruene.mitte/' } , subsection: 'Bezirkskampagne', image: false },
       { id: 'q-kp-gebel', text: 'Silke Gebel', subsection: 'Kampagnen der Direktkandidierenden', image: 'assets/Kopfplakat_Silke.png' },
       { id: 'q-kp-zimmermann', text: 'Katja Zimmermann', subsection: 'Kampagnen der Direktkandidierenden', image: 'assets/Kopfplakat_Katja.png' },
       { id: 'q-kp-omar', text: 'Jian Omar', subsection: 'Kampagnen der Direktkandidierenden', image: 'assets/Kopfplakat_Jian.png' },
