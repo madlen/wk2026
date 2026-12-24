@@ -31,14 +31,14 @@ const SECTIONS = [
       { id: 'q-o-sommerfest', text: 'Sommerfest am Strandbad Plötzensee', subtext: 'mit Landesspitzenkandidat Werner Graf und Bezirksspitzenkandidatin Stefanie Remlinger', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-halbzeit', text: 'Sommerliches Get Together', subtext: 'Halbzeit-Treffen in der Kreisgeschäftsstelle', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-haustueren', text: 'Tag der offenen Haustüren', subtext: 'Die Mehrheit der Direktkandidierenden bevorzugte es, Mitglieder direkt in ihre Haustüraktionen einzubinden. Am "Tag der offenen Haustüren" übernahm der Kreisvorstand die zentrale Organisation des Haustürwahlkampfes im ganzen Bezirk.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
-      { id: 'q-o-plakatatieren', text: '(Ab-) Plakatieren', subtext: '3.500 - so viele Plakate wie noch nie. Der Kreisvorstand übernahm die Organisation: vorbereiten (Freitag), aufhängen (Samstag) und abhängen (an verschiedenen Tagen) der Plakate.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
+      { id: 'q-o-plakatatieren', text: '(Ab-) Plakatieren', subtext: '3.500 - so viele Plakate wie noch nie. Der Kreisvorstand übernahm die zentrale Organisation: vorbereiten (Freitag), aufhängen (Samstag) und abhängen (an verschiedenen Tagen) der Plakate.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-newsletter', text: 'Wahlkampf-Newsletter', subtext: 'Wöchentliche Updates zu Aktionen und Veranstaltungen.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-info-kanal', text: 'Signal Gruppe: KV Info-Kanal', subtext: 'Regelmäßige Updates durch den Kreisvorstand.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
       { id: 'q-o-chat-kanal', text: 'Signal Gruppe: KV Chat-Kanal', subtext: 'Täglicher Austausch unter aktiven Wahlkämpfer:innen.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
-      { id: 'q-o-koordination-bvv', text: 'Koordination der künftigen Verordneten der Bezirksverordnetenversammlung', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
-      { id: 'q-o-koordination-ag', text: 'Koordination der Sprecher:innen der Arbeitsgemeinschaften und Stadtteilgruppen', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
-      { id: 'q-o-d-name', text: 'Name', group: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende' },
-      { id: 'q-o-d-plakatieren', text: '(Ab-) Plakatieren', subtext: 'Einzelne Kandidierende ergänzten ihre Plakate im Landesdesign mit Plakatmotiven in abweichenden Designs. Andere bestellten Plakate nach. Das Auf- und Abhängen dieser Plakate wurde dezentral durch die Kandidierenden organisiert.', group: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende' }
+      { id: 'q-o-koordination-bvv', text: 'Koordination der künftigen Verordneten der Bezirksverordnetenversammlung', subtext: 'Auftaktveranstaltung, gemeinsamer Kommunikationskanal, etc.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
+      { id: 'q-o-koordination-ag', text: 'Koordination der Sprecher:innen der Arbeitsgemeinschaften und Stadtteilgruppen', subtext: 'Auftaktveranstaltung, gemeinsamer Kommunikationskanal, etc.', group: 'Mitgliedermobilisierung & Kommunikation – Zentral durch den Kreisvorstand' },
+      { id: 'q-o-d-plakatieren', text: 'Signal Gruppe', subtext: '???', group: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende' },
+      { id: 'q-o-d-plakatieren', text: '(Ab-) Plakatieren dezentral', subtext: 'Einzelne Kandidierende ergänzten ihre Plakate im Landesdesign mit Plakatmotiven in abweichenden Designs. Andere bestellten Plakate nach. Das Auf- und Abhängen dieser Plakate wurde dezentral durch die Kandidierenden organisiert.', group: 'Mobilisierung & Kommunikation – Dezentral durch Direktkandidierende' }
     ]
   },
   {
@@ -46,18 +46,18 @@ const SECTIONS = [
     title: 'Wahlkampfaktionen',
     intro: 'Wie bewertest Du die folgenden Wahlkampfaktionen auf einer Skala von 1–3?',
     questions: [
-      { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste', subtext: 'Arkonaplatz, Martha-Ndumbe-Platz und Ottopark' },
+      { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste', subtext: 'Zentrales Thema der Bezirkskampagne war "Nachbarschaft". Auf Wunsch der Bezirksbürgermeisterin organisierte der Kreisvorstand an den Wahlkreisgrenzen Arkonaplatz, Martha-Ndumbe-Platz und Ottopark drei Nachbarschaftsfeste.' },
       { id: 'q-haustuer-klassisch', text: 'Haustürwahlkampf - klassisch', subtext: 'Ziel: kurze Gespräche; Übergabe Flyer' },
       { id: 'q-haustuer-wiss', text: 'Haustürwahlkampf - wissenschaftlich begleitet (Wahlkreis 7)', subtext: 'Ziel: tiefgreifende Gespräche; Feedback; Übergabe Flyer' },
       { id: 'q-staende-flyer', text: 'Stände' , subtext: 'bspw. mit Beach-Flag, Lastenrad, etc.' },
-      { id: 'q-flyer-spaziergaenge', text: 'Flyer-Spaziergänge' },
+      { id: 'q-flyer-spaziergaenge', text: 'Flyer-Spaziergänge', subtext: 'Verteilen von Flyern bei Spaziergängen durch Parks und Kieze.' },
       { id: 'q-staende-schriner', text: 'Info-Stände mit Stadtrat Christopher Schriner', subtext: 'Gezielter Austausch mit Anwohnenden und Initiativen zu Verkehrsberuhigungsmaßnahmen.' },
       { id: 'q-fahrrad', text: 'Aktion „Danke, dass ihr Fahrrad fahrt“', subtext: 'Organisiert von der AG Mobilität.' },
       { id: 'q-cleanups', text: 'Clean-Ups' },
       { id: 'q-bier', text: 'Bier mit Banaszak', subtext: 'Abendveranstaltung im Tipperary Irish Pub.' },
       { id: 'q-sternfahrt', text: 'Croissants. Gespräche. Sternfahrt', subtext: 'Frühstück mit Anwohnenden. Christopher und Tarek als Inputgeber. Anschließend Teilnahme an der Sternfahrt.' },
       { id: 'q-kneipentouren', text: 'Kneipentouren' },
-      { id: 'q-besuche', text: 'Vor Ort Termine', subtext: 'Der Kreisvorstand organisiert mit Christopher Schriner Besuche bei der Bundeswehr und am Nordhafen (Living & Office).' }
+      { id: 'q-besuche', text: 'Vor-Ort-Termine', subtext: 'Der Kreisvorstand organisierte Besuche bei der Bundeswehr und am Nordhafen (Living & Office).' }
     ],
     otherActions: true
   },
@@ -92,18 +92,18 @@ const SECTIONS = [
     title: 'Merchandising',
     intro: 'Wie bewertest Du die folgenden Merchandising-Artikel auf einer Skala von 1–3?',
     questions: [
-      { id: 'q-m-stifte', text: 'Stifte', group: 'Kampagne Bezirksbürgermeisterin Stefanie Remlinger', image: 'assets/Merch_Stifte.png' },
-      { id: 'q-m-flugzeuge', text: 'Papierflugzeuge', group: 'Kampagne Bezirksbürgermeisterin Stefanie Remlinger', image: 'assets/Merch_Papierflugzeuge.jpg' },
-      { id: 'q-m-caps', text: 'Caps', group: 'Kampagne Bezirksbürgermeisterin Stefanie Remlinger', image: 'assets/Merch_Caps.jpg' },
-      { id: 'q-m-buttons', text: 'Button / Anstecker', group: 'Kampagne Bezirksbürgermeisterin Stefanie Remlinger', image: 'assets/Merch_Buttons.png' },
-      { id: 'q-m-seifenblasen', text: 'Seifenblasen', group: 'Kampagne Bezirksbürgermeisterin Stefanie Remlinger' },
+      { id: 'q-m-stifte', text: 'Stifte', group: 'Bezirkskampagne', image: 'assets/Merch_Stifte.png' },
+      { id: 'q-m-caps', text: 'Caps', group: 'Bezirkskampagne', image: 'assets/Merch_Caps.jpg' },
+      { id: 'q-m-buttons', text: 'Button / Anstecker', group: 'Bezirkskampagne', image: 'assets/Merch_Buttons.png' },
+      { id: 'q-m-flugzeuge', text: 'Papierflugzeuge', subtext: '(für die Nachbarschaftsfeste)', group: 'Bezirkskampagne', image: 'assets/Merch_Papierflugzeuge.jpg' },
+      { id: 'q-m-seifenblasen', text: 'Seifenblasen', subtext: '(für die Nachbarschaftsfeste)', group: 'Bezirkskampagne' },
       { id: 'q-m-windraeder', text: 'Windräder', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
       { id: 'q-m-sattelschoner', text: 'Sattelschoner', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
       { id: 'q-m-flaschenoeffner', text: 'Flaschenöffner', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
       { id: 'q-m-gummitierchen', text: 'Gummitierchen', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
       { id: 'q-m-faecher', text: 'Fächer', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
       { id: 'q-m-kresse', text: 'Samentütchen (Kresse / Sonnenblumen)', group: 'Generisch (Branding Bund & Berliner Wahlkampf)' },
-      { id: 'q-m-direkt', text: 'Merchandising der Direktkandidat:innen', group: 'Direktkandidat:in', freetextLabel: 'Welches Material / welche Aktion meinst Du?' }
+      { id: 'q-m-direkt', text: 'Merchandising der Direktkandidat:innen', subtext: 'Dir ist ein Werbeartikel besonders in Erinnerung geblieben? Dann lass es uns wissen.', group: 'Direktkandidat:in', freetextLabel: 'Welches Material / welche Aktion meinst Du?' }
     ]
   },
 ];
