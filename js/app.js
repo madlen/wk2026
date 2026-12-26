@@ -296,7 +296,7 @@ function renderBewertung() {
     `<div class="demo-note">Statischer Entwurf: Eingaben werden nicht gespeichert und nur lokal in dieser Ansicht angezeigt.</div>`;
   return demoNote +
     `<div class="scale-legend">
-      <h3>Skala zur Beantwortung der Fragen</h3>
+      <h3>Skala zur Bewertung einzelner Elemete des Wahlkampfes</h3>
       ${scaleRow()}
       <p>Zu jeder Frage kann ein Kommentar (mit Name) veröffentlicht werden. Veröffentlichte Kommentare können ebenfalls kommentiert werden.</p>
     </div>` +
