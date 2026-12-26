@@ -15,9 +15,9 @@ const WAHLKREISE = [
 ];
 
 const RANKING_TOPICS = [
-  { id: 'top-aktionen', title: 'Neue Zielgruppen erreichen', desc: 'Die Auswahl der Zielgruppe(n) erfolgt im Workshop.' },
-  { id: 'top-print', title: 'Formate im öffentlichen Raum', desc: 'Neue Aktionen als  Ergänzung zum  klassischen Wahlkampfstand.' },
-  { id: 'top-digital', title: 'to be done', desc: 'to be done' }
+  { id: 'top-zielgruppe', title: 'Neue Zielgruppen erreichen', desc: 'Die Auswahl der Zielgruppe(n) erfolgt im Workshop.' },
+  { id: 'top-draussen', title: 'Formate im öffentlichen Raum', desc: 'Neue Aktionen als  Ergänzung zum  klassischen Wahlkampfstand.' },
+  { id: 'top-tbd', title: 'to be done', desc: 'to be done' }
 ];
 
 const SECTIONS = [
