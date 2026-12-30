@@ -69,9 +69,9 @@ const SECTIONS = [
     title: 'Drucksachen und Online-Formate',
     intro: 'Wie bewertest Du die folgenden Drucksachen und Online-Formate auf einer Skala von 1–3?',
     imagePlaceholder: true,
-    subsectionIntros: 
-    {'Bezirkskampagne': 'Auf Wunsch unserer Bezirksbürgermeisterin wurde die Bezirkskampagne individuell auf sie zugeschnitten. Die von ihr eingebrachten Schwerpunkte Nachbarschaft, Zusammenhalt und Chancengerechtigkeit bildeten die Grundlage für die Konzeption der Bezirkskampagne, die eng mit ihr abgestimmt wurde.'},
-    {'Kampagnen der Direktkandidierenden': 'Die Direktkandidierenden hatten freie Hand sowohl bei der Gestaltung ihrer Kampagnen als auch in der Verwendung ihres Budgets (ca. 6.100 pro Person). Anzeigt werden lediglich die Elemente, deren Bilder uns zur Verfügung standen. Es gab weitere Druck- und Online-Elemente.'},
+    subsectionIntros: {
+      'Bezirkskampagne': 'Auf Wunsch unserer Bezirksbürgermeisterin wurde die Bezirkskampagne individuell auf sie zugeschnitten. Die von ihr eingebrachten Schwerpunkte Nachbarschaft, Zusammenhalt und Chancengerechtigkeit bildeten die Grundlage für die Konzeption der Bezirkskampagne, die eng mit ihr abgestimmt wurde.',
+      'Kampagnen der Direktkandidierenden': 'Die Direktkandidierenden hatten freie Hand sowohl bei der Gestaltung ihrer Kampagnen als auch in der Verwendung ihres Budgets (ca. 6.100 pro Person). Anzeigt werden lediglich die Elemente, deren Bilder uns zur Verfügung standen. Es gab weitere Druck- und Online-Elemente.'
     },
     questions: [
       { id: 'q-flyer-remlinger', text: 'Flyer Stefanie Remlinger', subtext: 'Über 10.000 Bezirksflyer wurden im Wahlkampf verteilt.', subsection: 'Bezirkskampagne', images: ['assets/Flyer_Stefanie-1.png', 'assets/Flyer_Stefanie-2.png'] },
