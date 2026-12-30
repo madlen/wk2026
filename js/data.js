@@ -71,12 +71,12 @@ const SECTIONS = [
     imagePlaceholder: true,
     subsectionIntros: {
       'Bezirkskampagne': 'Auf Wunsch unserer Bezirksbürgermeisterin wurde die Bezirkskampagne individuell auf sie zugeschnitten. Die von ihr eingebrachten Schwerpunkte Nachbarschaft, Zusammenhalt und Chancengerechtigkeit bildeten die Grundlage für die Konzeption der Bezirkskampagne, die eng mit ihr abgestimmt wurde.',
-      'Kampagnen der Direktkandidierenden': 'Die Direktkandidierenden hatten freie Hand sowohl bei der Gestaltung ihrer Kampagnen als auch in der Verwendung ihres Budgets (ca. 6.100 pro Person). Anzeigt werden lediglich die Elemente, deren Bilder uns zur Verfügung standen. Es gab weitere Druck- und Online-Elemente.'
+      'Kampagnen der Direktkandidierenden': 'Die Direktkandidierenden hatten freie Hand, sowohl bei der Gestaltung ihrer Kampagnen als auch in der Verwendung ihrer Budgets (ca. 6.100 Euro pro Person). Angezeigt werden nur die Elemente, deren Bilder uns zur Verfügung standen. Es gab weitere Druck- und Online-Sachen.'
     },
     questions: [
       { id: 'q-flyer-remlinger', text: 'Flyer Stefanie Remlinger', subtext: 'Über 10.000 Bezirksflyer wurden im Wahlkampf verteilt.', subsection: 'Bezirkskampagne', images: ['assets/Flyer_Stefanie-1.png', 'assets/Flyer_Stefanie-2.png'] },
       { id: 'q-tp-rem', text: 'Kopf- und Themenplakate' , subsection: 'Bezirkskampagne', images: ['assets/Kopfplakat_Stefanie.png', 'assets/Themenplakat_Stefanie_Chancen.png', 'assets/Themenplakat_Stefanie_Verkehr.png', 'assets/Themenplakat_Stefanie_zuHause.png'] },
-      { id: 'q-grossflaechen', text: 'Großflächenplakate', subtext: 'an U-Bahnstationen, in Kiezen und auf Litfaßsäulen', subsection: 'Bezirkskampagne', images: ['assets/Großfläche_Stefanie.png', 'assets/Litfaßsäule_Stefanie.jpg'] },
+      { id: 'q-grossflaechen', text: 'Großflächenplakate', subtext: 'Über 30 Stück in U-Bahnstationen, in den Kiezen und auf Litfaßsäulen.', subsection: 'Bezirkskampagne', images: ['assets/Großfläche_Stefanie.png', 'assets/Litfaßsäule_Stefanie.jpg'] },
       { id: 'q-pressemedien', text: 'Werbung in Zeitungen' , subsection: 'Bezirkskampagne', images: ['assets/Anzeige-TAZ_print_Stefanie.png', 'assets/Anzeige-TAZ_digital_Stefanie.jpg'] },
       { id: 'q-spaeti', text: 'Späti-Werbung' , subsection: 'Bezirkskampagne', image: false },
       { id: 'q-bk-merch', text: 'Merchandising', subtext: 'Die Werbeartikel zur Bezirkskampagne hat der Kreisvorstand um Werbeartikel der Landeskampagne (Samentütchen, Fächer) und im Design des Bundes (Windräder, Fruchtgummis, Sattelschoner, Flaschenöffner) ergänzt', subsection: 'Bezirkskampagne', images: ['assets/Merch_Caps.jpg', 'assets/Merch_Stifte.png', 'assets/Merch_Buttons.png', 'assets/Merch_Papierflugzeuge.jpg'], imagePlaceholder: true },
