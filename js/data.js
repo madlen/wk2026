@@ -56,10 +56,10 @@ const SECTIONS = [
       { id: 'q-staende-schriner', text: 'Info-Stände mit Stadtrat Christopher Schriner', subtext: 'Gezielter Austausch mit Anwohnenden und Initiativen zu Verkehrsberuhigungsmaßnahmen.' },
       { id: 'q-fahrrad', text: 'Aktion „Danke, dass ihr Fahrrad fahrt“', subtext: 'Organisiert von der AG Mobilität.' },
       { id: 'q-arten', text: 'Aktion „Artenspaziergang Döberitzer Grünzug“', subtext: 'Organisiert von Silke Gebel, Christopher Schriner und der AG Urban Jungle.' },
-      { id: 'q-hitze', text: 'Aktion „Hitzeschutz“', subtext: 'Organisiert von der Gesundheit.' },
+      { id: 'q-hitze', text: 'Aktion „Hitzeschutz“', subtext: 'Organisiert von der AG Gesundheit.' },
       { id: 'q-nachbarschaftsfeste', text: 'Nachbarschaftsfeste', subtext: 'Zentrales Thema der Bezirkskampagne war "Nachbarschaft". Auf Wunsch der Bezirksbürgermeisterin organisierte der Kreisvorstand an den Wahlkreisgrenzen Arkonaplatz, Martha-Ndumbe-Platz und Ottopark drei Nachbarschaftsfeste mit Waffelstation, Kaffee, Sitzmöglichkeiten und Stehtischen.' },
       { id: 'q-bier', text: 'Bier mit Banaszak', subtext: 'Der Kreisvorstand übernahm die Organisation der Abendveranstaltung im Tipperary Irish Pub.' },
-      { id: 'q-sternfahrt', text: 'Croissants. Gespräche. Sternfahrt', subtext: 'Der Kreisvorstand organisierte ein Frühstück mit Anwohnenden in der Kreisgeschäftsstelle (mit Christopher und Tarek als Inputgeber). Anschließend ging es gemeinsam zu Sternfahrt durch Berlin.' },
+      { id: 'q-sternfahrt', text: 'Croissants. Gespräche. Sternfahrt', subtext: 'Der Kreisvorstand organisierte ein Frühstück mit Anwohnenden in der Kreisgeschäftsstelle (mit Christopher und Tarek als Inputgeber). Anschließend ging es gemeinsam zur Sternfahrt durch Berlin.' },
       { id: 'q-besuche', text: 'Vor-Ort-Termine', subtext: 'Der Kreisvorstand organisierte Besuche bei der Bundeswehr und am Nordhafen (Living & Office).' }
     ],
     otherActions: true
