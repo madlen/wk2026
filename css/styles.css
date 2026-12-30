@@ -1,7 +1,15 @@
 /* Feedback zum Wahlkampf 2026 in Berlin-Mitte
    Farbskala des GRÜNEN Grundlagen-Designs (Stand 02/2024):
    Tanne #005538 · Klee #008939 · Grashalm #8ABD24 · Sand #F5F1E9 · Sonne #FFF17A · Himmel #0BA1DD
-   Schriften (Ersatz, da GrueneType lizenziert): Archivo (Headlines), PT Sans (Fließtext) */
+   Schrift: GrueneType Neue (assets/GrueneTypeNeue-Regular.woff2) */
+
+@font-face {
+  font-family: 'GrueneType Neue';
+  src: url('../assets/GrueneTypeNeue-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --tanne: #005538;
@@ -11,8 +19,8 @@
   --sonne: #FFF17A;
   --himmel: #0BA1DD;
   --white: #ffffff;
-  --font-head: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'PT Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-head: 'GrueneType Neue', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'GrueneType Neue', 'Helvetica Neue', Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
