@@ -252,7 +252,7 @@ function renderOverview() {
       </div>`).join('')
     : '<p class="comments-empty">Keine veröffentlichten Kommentare in diesem Themenbereich.</p>';
   return `<div class="section-head"><span class="bars" aria-hidden="true"></span><h2>Übersicht der veröffentlichten Kommentare</h2></div>
-    <p class="section-intro">Alle veröffentlichten Kommentare zu den Fragen – inklusive Bewertungen und Antworten.</p>
+    <p class="section-intro">Alle Kommentare zu einzelnen Fragen inklusive Antworten nach Themenbereich.</p>
     <label class="filter-label">Filtern nach Themenbereich:
       <select id="comment-filter">${options}</select>
     </label>
